@@ -4,7 +4,7 @@ name: Collect records
 # `dandi-validations collect --tags`, from https://github.com/dandi-validations/dandi-validations.
 # code/common_issues.py then counts the issues in the results of the successful capsules, reading only those of the
 # capsules that changed since the state it left on the tag's branch.
-# The records of each capsule tag go to the branch named exactly by it:
+# The records of each capsule image tag go to the branch named exactly by it:
 #   capsules.tsv          one row per Dandiset validated with that image
 #   capsules.json         the description of its columns
 #   capsule_issues.jsonl  the state: one line per successful capsule, with the issues in its results
@@ -55,7 +55,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Check out each capsule tag's branch
+      - name: Check out each capsule image tag's branch
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -79,7 +79,7 @@ jobs:
       - name: Count the issues
         run: python code/common_issues.py --records "$RUNNER_TEMP/records" --previous "$RUNNER_TEMP/branches"
 
-      - name: Commit each capsule tag's records to its branch
+      - name: Commit each capsule image tag's records to its branch
         run: |
           set -euo pipefail
           for records in "$RUNNER_TEMP"/records/*/; do
