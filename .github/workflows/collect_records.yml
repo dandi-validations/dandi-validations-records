@@ -5,12 +5,18 @@ name: Collect records
 # The records of each capsule tag go to the branch named exactly by it:
 #   capsules.tsv   one row per Dandiset validated with that image
 #   capsules.json  the description of its columns
-# main holds only this workflow.
+# Then code/summary.py summarizes them, one row per capsule tag, and the summary goes to the summary branch:
+#   summary.svg  the table the README embeds
+#   summary.tsv  the same numbers
+# The summary branch holds a single commit that every run replaces, so it keeps no history of its own.
 
 on:
   workflow_dispatch:
   schedule:
     - cron: "37 */6 * * *"
+  push:
+    branches: [main]
+    paths: [code/**, .github/workflows/collect_records.yml]
 
 concurrency:
   group: ${{ github.workflow }}
@@ -39,12 +45,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: dandi-validations collect --output "$RUNNER_TEMP/records" --tags
 
+      - name: Configure git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Commit each image's records to its branch
         run: |
           set -euo pipefail
           shopt -s nullglob
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           collected=("$RUNNER_TEMP"/records/*/)
           if (( ${#collected[@]} == 0 )); then
             echo "::error::dandi-validations collect found no capsules, so no records were written."
@@ -69,3 +78,16 @@ jobs:
             git -C "$branch" push --quiet origin "HEAD:refs/heads/$tag"
             echo "$tag: records updated."
           done
+
+      - name: Draw the summary
+        run: python code/summary.py --records "$RUNNER_TEMP/records" --output "$RUNNER_TEMP/summary"
+
+      - name: Publish the summary to its branch
+        run: |
+          set -euo pipefail
+          branch="$RUNNER_TEMP/branches/summary"
+          git worktree add --quiet --orphan -b summary "$branch"
+          cp "$RUNNER_TEMP/summary/summary.svg" "$RUNNER_TEMP/summary/summary.tsv" "$branch/"
+          git -C "$branch" add summary.svg summary.tsv
+          git -C "$branch" commit --quiet -m "Draw the summary"
+          git -C "$branch" push --quiet --force origin "HEAD:refs/heads/summary"
