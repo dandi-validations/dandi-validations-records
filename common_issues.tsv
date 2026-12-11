@@ -1,0 +1,12 @@
+issue	severity	validator	standard	dandisets	share_of_dandisets	results	files	ids	example_id	example_dandisets
+pynwb.VectorIndex/description: argument missing	ERROR	pynwb	NWB	1	1.0	174	87	2	pynwb.VectorIndex/description (units/electrodes_index): argument missing	000004
+pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	1.0	174	87	2	pynwb.VectorIndex (units/electrodes_index): incorrect type - expected 'uint8', got 'int32'	000004
+NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	ERROR	nwbinspector	n/a	1	1.0	87	87	1	NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	000004
+NWBI.check_data_orientation	WARNING	nwbinspector	n/a	1	1.0	87	87	1	NWBI.check_data_orientation	000004
+NWBI.check_subject_age	ERROR	nwbinspector	n/a	1	1.0	87	87	1	NWBI.check_subject_age	000004
+NWBI.check_subject_species_form	ERROR	nwbinspector	n/a	1	1.0	87	87	1	NWBI.check_subject_species_form	000004
+NWBI.check_units_resolution_is_set	WARNING	nwbinspector	n/a	1	1.0	87	87	1	NWBI.check_units_resolution_is_set	000004
+pynwb.Units/electrodes_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	1.0	87	87	1	pynwb.Units/electrodes_index (units/electrodes_index): incorrect type - expected 'uint8', got 'int32'	000004
+pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	1.0	87	87	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int32'	000004
+NWBI.check_ascending_spike_times	ERROR	nwbinspector	n/a	1	1.0	4	4	1	NWBI.check_ascending_spike_times	000004
+NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	1	1.0	1	1	1	NWBI.check_time_intervals_stop_after_start	000004
