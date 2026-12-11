@@ -2,9 +2,14 @@ name: Collect records
 
 # Collects every capsule of every Dandiset repository of the organization with
 # `dandi-validations collect --tags`, from https://github.com/dandi-validations/dandi-validations.
-# The records of each capsule tag go to the branch named exactly by it:
-#   capsules.tsv   one row per Dandiset validated with that image
-#   capsules.json  the description of its columns
+# code/common_issues.py then counts the issues in the results of the successful capsules, reading only those of the
+# capsules that changed since the state it left on the tag's branch.
+# The records of each capsule image tag go to the branch named exactly by it:
+#   capsules.tsv          one row per Dandiset validated with that image
+#   capsules.json         the description of its columns
+#   capsule_issues.jsonl  the state: one line per successful capsule, with the issues in its results
+#   common_issues.tsv     one row per issue over those capsules, the most common first
+#   common_issues.json    the description of its columns
 # Then code/summary.py summarizes them, one row per capsule tag, and the summary goes to the summary branch:
 #   summary.svg  the table the README embeds
 #   summary.tsv  the same numbers
@@ -50,7 +55,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Commit each image's records to its branch
+      - name: Check out each capsule image tag's branch
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -60,23 +65,36 @@ jobs:
             exit 1
           fi
           for records in "${collected[@]}"; do
-            tag="$(basename "$records")"
-            branch="$RUNNER_TEMP/branches/$tag"
-            if git ls-remote --exit-code --heads origin "refs/heads/$tag" > /dev/null; then
-              git fetch --quiet --depth 1 origin "+refs/heads/$tag:refs/heads/$tag"
-              git worktree add --quiet "$branch" "$tag"
+            image_tag="$(basename "$records")"
+            branch="$RUNNER_TEMP/branches/$image_tag"
+            if git ls-remote --exit-code --heads origin "refs/heads/$image_tag" > /dev/null; then
+              git fetch --quiet --depth 1 origin "+refs/heads/$image_tag:refs/heads/$image_tag"
+              git worktree add --quiet "$branch" "$image_tag"
             else
-              git worktree add --quiet --orphan -b "$tag" "$branch"
+              git worktree add --quiet --orphan -b "$image_tag" "$branch"
             fi
-            cp "$records/capsules.tsv" "$records/capsules.json" "$branch/"
-            git -C "$branch" add capsules.tsv capsules.json
+          done
+
+      # Reads the results of only the capsules that changed since the state on each tag's branch.
+      - name: Count the issues
+        run: python code/common_issues.py --records "$RUNNER_TEMP/records" --previous "$RUNNER_TEMP/branches"
+
+      - name: Commit each capsule image tag's records to its branch
+        run: |
+          set -euo pipefail
+          for records in "$RUNNER_TEMP"/records/*/; do
+            image_tag="$(basename "$records")"
+            branch="$RUNNER_TEMP/branches/$image_tag"
+            # Every table that collect and code/common_issues.py wrote for the image tag, with its sidecar and state.
+            cp "$records"/* "$branch/"
+            git -C "$branch" add --all
             if git -C "$branch" diff --cached --quiet; then
-              echo "$tag: no changes to the records."
+              echo "$image_tag: no changes to the records."
               continue
             fi
-            git -C "$branch" commit --quiet -m "Collect the validation records of $tag"
-            git -C "$branch" push --quiet origin "HEAD:refs/heads/$tag"
-            echo "$tag: records updated."
+            git -C "$branch" commit --quiet -m "Collect the validation records of $image_tag"
+            git -C "$branch" push --quiet origin "HEAD:refs/heads/$image_tag"
+            echo "$image_tag: records updated."
           done
 
       - name: Draw the summary

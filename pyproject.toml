@@ -1,4 +1,4 @@
-# Settings for the checks of code/summary.py, which the workflow runs as a script; this is not a package.
+# Settings for the checks of the scripts in code/, which the workflow runs as scripts; this is not a package.
 
 [tool.black]
 line-length = 120
