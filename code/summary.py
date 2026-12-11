@@ -2,7 +2,7 @@
 
 Standard library only, so the workflow runs it with the Python it already set up. It reads the capsule tables
 that `dandi-validations collect` writes: every `capsules.tsv` under `--records`, whether one per capsule tag
-(`collect --tags`) or a single table of every capsule. Each row of the dashboard is one capsule tag, the tag of
+(`collect --tags`) or a single table of every capsule. Each row of the summary is one capsule tag, the tag of
 the `dandi-validation` image followed by the version of DANDI Validations, as the capsules name it:
 
 - `dandisets`: how many Dandisets have a capsule with that tag.
@@ -14,8 +14,8 @@ the `dandi-validation` image followed by the version of DANDI Validations, as th
 - `wall_clock_seconds`: the total run time of the capsules; `peak_rss_bytes`: the largest peak memory of one.
 - `first_capsule`, `last_capsule`: when the oldest and newest capsules were formed (UTC).
 
-Usage: `python3 code/dashboard.py --records <directory> --output <directory>`, which writes `dashboard.svg` and
-`dashboard.tsv`. The rows are ordered by their newest capsule, newest first.
+Usage: `python3 code/summary.py --records <directory> --output <directory>`, which writes `summary.svg` and
+`summary.tsv`. The rows are ordered by their newest capsule, newest first.
 """
 
 import argparse
@@ -77,7 +77,7 @@ def capsule_tag(capsule: dict, /) -> str:
 
 
 def summarize(tag: str, capsules: list[dict], /) -> dict:
-    """One row of the dashboard: the capsules of one capsule tag."""
+    """One row of the summary: the capsules of one capsule tag."""
     row: dict = {"capsule_tag": tag, "dandisets": len({capsule["dandiset_id"] for capsule in capsules})}
     for status in STATUSES:
         row[status] = sum(capsule.get("status") == status for capsule in capsules)
@@ -288,7 +288,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" '
             'role="img" aria-labelledby="title desc">'
         ),
-        '<title id="title">DANDI Validations</title>',
+        '<title id="title">Summary of the DANDI Validations records</title>',
         (
             f'<desc id="desc">Status and validation results of {dandisets:,} capsules across {len(rows)} capsule '
             f"tags. Updated {now:%Y-%m-%d %H:%M} UTC.</desc>"
@@ -360,8 +360,8 @@ def main() -> int:
     rows = summarize_all(capsules)
     now = datetime.datetime.now(datetime.UTC)
     arguments.output.mkdir(parents=True, exist_ok=True)
-    (arguments.output / "dashboard.svg").write_text(draw(rows, now))
-    write_tsv(rows, arguments.output / "dashboard.tsv")
+    (arguments.output / "summary.svg").write_text(draw(rows, now))
+    write_tsv(rows, arguments.output / "summary.tsv")
     print(f"Drew {len(rows)} capsule tags from {len(capsules)} capsules.", file=sys.stderr)
     return 0
 

@@ -1,13 +1,13 @@
-# Dashboard
+# Summary
 
-[`code/dashboard.py`](../code/dashboard.py) summarizes the records that the **Collect records** workflow has just collected, one row per capsule tag.
+[`code/summary.py`](../code/summary.py) summarizes the records that the **Collect records** workflow has just collected, one row per capsule tag.
 A capsule tag is the tag of the `dandi-validation` image followed by the version of DANDI Validations that formed the capsule.
 The rows are ordered by their newest capsule, newest first.
 
 ## Branches
 
 - `main` holds the script and the workflow that runs it after each collection.
-- `dashboard` holds `dashboard.svg`, which the README embeds, and `dashboard.tsv`.
+- `summary` holds `summary.svg`, which the README embeds, and `summary.tsv`.
   Every run replaces it with a single commit, so it has no history of its own.
 
 ## Columns

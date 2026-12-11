@@ -5,10 +5,10 @@ name: Collect records
 # The records of each capsule tag go to the branch named exactly by it:
 #   capsules.tsv   one row per Dandiset validated with that image
 #   capsules.json  the description of its columns
-# Then code/dashboard.py summarizes them, one row per capsule tag, and the summary goes to the dashboard branch:
-#   dashboard.svg  the table the README embeds
-#   dashboard.tsv  the same numbers
-# The dashboard branch holds a single commit that every run replaces, so it keeps no history of its own.
+# Then code/summary.py summarizes them, one row per capsule tag, and the summary goes to the summary branch:
+#   summary.svg  the table the README embeds
+#   summary.tsv  the same numbers
+# The summary branch holds a single commit that every run replaces, so it keeps no history of its own.
 
 on:
   workflow_dispatch:
@@ -79,15 +79,15 @@ jobs:
             echo "$tag: records updated."
           done
 
-      - name: Draw the dashboard
-        run: python code/dashboard.py --records "$RUNNER_TEMP/records" --output "$RUNNER_TEMP/dashboard"
+      - name: Draw the summary
+        run: python code/summary.py --records "$RUNNER_TEMP/records" --output "$RUNNER_TEMP/summary"
 
-      - name: Publish the dashboard to its branch
+      - name: Publish the summary to its branch
         run: |
           set -euo pipefail
-          branch="$RUNNER_TEMP/branches/dashboard"
-          git worktree add --quiet --orphan -b dashboard "$branch"
-          cp "$RUNNER_TEMP/dashboard/dashboard.svg" "$RUNNER_TEMP/dashboard/dashboard.tsv" "$branch/"
-          git -C "$branch" add dashboard.svg dashboard.tsv
-          git -C "$branch" commit --quiet -m "Draw the dashboard"
-          git -C "$branch" push --quiet --force origin "HEAD:refs/heads/dashboard"
+          branch="$RUNNER_TEMP/branches/summary"
+          git worktree add --quiet --orphan -b summary "$branch"
+          cp "$RUNNER_TEMP/summary/summary.svg" "$RUNNER_TEMP/summary/summary.tsv" "$branch/"
+          git -C "$branch" add summary.svg summary.tsv
+          git -C "$branch" commit --quiet -m "Draw the summary"
+          git -C "$branch" push --quiet --force origin "HEAD:refs/heads/summary"
