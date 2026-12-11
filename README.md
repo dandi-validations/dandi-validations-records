@@ -9,5 +9,3 @@ The records of each `dandi-validation` image are on the branch named exactly by 
 - `capsules.json` describes those columns, BIDS-style.
 
 `main` holds only the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand.
-It runs `dandi-validations collect --tags` from the `main` branch of [dandi-validations/dandi-validations](https://github.com/dandi-validations/dandi-validations).
-The records are kept here, apart from that code, so that their commits stay out of its history.
