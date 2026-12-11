@@ -1,0 +1,35 @@
+{
+  "issue": {
+    "Description": "The issue: its ID, less the object and the data that pynwb names in its IDs."
+  },
+  "severity": {
+    "Description": "The severity of its results, as `dandi validate` reports it: CRITICAL, ERROR, WARNING or HINT. Results of severity INFO, which record what the validation did, are not issues."
+  },
+  "validator": {
+    "Description": "The validator that reported it."
+  },
+  "standard": {
+    "Description": "The standard it was reported against."
+  },
+  "dandisets": {
+    "Description": "Number of Dandisets with at least one result of it."
+  },
+  "share_of_dandisets": {
+    "Description": "Fraction of the Dandisets in capsule_issues.jsonl, those whose successful capsule was read, with it."
+  },
+  "results": {
+    "Description": "Number of its results."
+  },
+  "files": {
+    "Description": "Number of files with at least one result of it."
+  },
+  "ids": {
+    "Description": "Number of distinct IDs of its results."
+  },
+  "example_id": {
+    "Description": "The ID with the most results."
+  },
+  "example_dandisets": {
+    "Description": "Up to five of the Dandisets with the most results of it, separated by commas."
+  }
+}
