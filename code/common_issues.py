@@ -107,7 +107,7 @@ def open_url(url: str, /):
         except urllib.error.HTTPError as error:
             if delay is None or not (error.code >= 500 or error.code == 429):
                 raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except urllib.error.URLError, TimeoutError, ConnectionError:
             if delay is None:
                 raise
         print(f"Retrying {url} in {delay} s.", file=sys.stderr)
