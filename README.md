@@ -8,6 +8,6 @@ The records of each `dandi-validation` image are on the branch named exactly by 
   Each row gives the capsule's status (pending, stalled, failed or successful), its inputs, the image's digest, the run's resource usage, and its counts of results by severity.
 - `capsules.json` describes those columns, BIDS-style.
 
-`main` holds only the **Collect records** workflow, which updates the branches every 6 hours, and on demand.
+`main` holds only the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand.
 It runs `dandi-validations collect --tags` from the `main` branch of [dandi-validations/dandi-validations](https://github.com/dandi-validations/dandi-validations).
 The records are kept here, apart from that code, so that their commits stay out of its history.
