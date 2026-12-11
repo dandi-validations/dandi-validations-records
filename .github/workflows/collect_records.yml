@@ -2,14 +2,14 @@ name: Collect records
 
 # Collects every capsule of every Dandiset repository of the organization with
 # `dandi-validations collect --tags`, from https://github.com/dandi-validations/dandi-validations.
-# code/issues.py then counts the issues in the results of the successful capsules, reading only those of the
+# code/common_issues.py then counts the issues in the results of the successful capsules, reading only those of the
 # capsules that changed since the state it left on the tag's branch.
 # The records of each capsule tag go to the branch named exactly by it:
 #   capsules.tsv          one row per Dandiset validated with that image
 #   capsules.json         the description of its columns
 #   capsule_issues.jsonl  the state: one line per successful capsule, with the issues in its results
-#   issues.tsv            one row per issue over those capsules, the most common first
-#   issues.json           the description of its columns
+#   common_issues.tsv     one row per issue over those capsules, the most common first
+#   common_issues.json    the description of its columns
 # Then code/summary.py summarizes them, one row per capsule tag, and the summary goes to the summary branch:
 #   summary.svg  the table the README embeds
 #   summary.tsv  the same numbers
@@ -77,7 +77,7 @@ jobs:
 
       # Reads the results of only the capsules that changed since the state on each tag's branch.
       - name: Count the issues
-        run: python code/issues.py --records "$RUNNER_TEMP/records" --previous "$RUNNER_TEMP/branches"
+        run: python code/common_issues.py --records "$RUNNER_TEMP/records" --previous "$RUNNER_TEMP/branches"
 
       - name: Commit each capsule tag's records to its branch
         run: |
@@ -85,7 +85,7 @@ jobs:
           for records in "$RUNNER_TEMP"/records/*/; do
             image_tag="$(basename "$records")"
             branch="$RUNNER_TEMP/branches/$image_tag"
-            # Every table that collect and code/issues.py wrote for the image tag, with its sidecar and state.
+            # Every table that collect and code/common_issues.py wrote for the image tag, with its sidecar and state.
             cp "$records"/* "$branch/"
             git -C "$branch" add --all
             if git -C "$branch" diff --cached --quiet; then

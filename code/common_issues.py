@@ -7,8 +7,8 @@ Standard library only, so the workflow runs it with the Python it already set up
    from and the issues in that run's results. A capsule's results, its `derivatives/validation.jsonl`, are read from
    its branch of its Dandiset repository on GitHub only when the state from `--previous` has no line for it with the
    same `created_at`, or one counted by other rules. Every other line is kept as it was.
-2. `issues.tsv`, with `issues.json` to describe its columns: one row per issue over every line of the state, the
-   issues in the most Dandisets first.
+2. `common_issues.tsv`, with `common_issues.json` to describe its columns: one row per issue over every line of the
+   state, the issues in the most Dandisets first.
 
 Both are written beside the capsule table, which the Collect records workflow then commits to the tag's branch.
 `--previous` is where that workflow checked out those branches, one directory per tag, as the last run left them.
@@ -24,7 +24,7 @@ Each line of the state keeps the number of results of every full ID, so the tabl
 without reading the results again. Results of severity INFO record what a validation did, such as streaming a file,
 rather than a problem, so they are not issues.
 
-Usage: `python3 code/issues.py --records <directory> [--previous <directory>]`.
+Usage: `python3 code/common_issues.py --records <directory> [--previous <directory>]`.
 """
 
 import argparse
@@ -238,9 +238,9 @@ def cell(value: object, /) -> str:
 
 def write_table(rows: list[dict], directory: pathlib.Path, /) -> None:
     lines = ["\t".join(COLUMNS), *("\t".join(cell(row[column]) for column in COLUMNS) for row in rows)]
-    (directory / "issues.tsv").write_text("\n".join(lines) + "\n")
+    (directory / "common_issues.tsv").write_text("\n".join(lines) + "\n")
     sidecar = {column: {"Description": description} for column, description in COLUMNS.items()}
-    (directory / "issues.json").write_text(json.dumps(sidecar, indent=2) + "\n")
+    (directory / "common_issues.json").write_text(json.dumps(sidecar, indent=2) + "\n")
 
 
 def main() -> int:

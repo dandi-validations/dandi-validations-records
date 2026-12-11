@@ -1,6 +1,6 @@
-# Issues
+# Common issues
 
-[`code/issues.py`](../code/issues.py) counts the issues in the results of every successful capsule, per capsule tag.
+[`code/common_issues.py`](../code/common_issues.py) counts the issues in the results of every successful capsule, per capsule tag.
 The **Collect records** workflow runs it after each collection, and commits what it writes to the tag's branch beside `capsules.tsv`.
 
 ## Two layers
@@ -8,7 +8,7 @@ The **Collect records** workflow runs it after each collection, and commits what
 - `capsule_issues.jsonl` is the state, with one line per successful capsule.
   Each line names the Dandiset, the `created_at` of the run whose results were read, and the issues found in them.
   Each issue keeps the number of results of every full ID, so the table can be grouped by other rules without reading the results again.
-- `issues.tsv` is the table, with one row per issue over every line of the state, described by `issues.json`.
+- `common_issues.tsv` is the table, with one row per issue over every line of the state, described by `common_issues.json`.
   A dashboard can read either: the table for the most common issues, or the state for the issues of one Dandiset.
 
 A capsule's results are its `derivatives/validation.jsonl`, read from its branch of its Dandiset repository.
@@ -28,7 +28,7 @@ An issue is the `id` of a result, grouped so that one issue is counted once wher
 
 Results of severity INFO record what a validation did, such as streaming a file, rather than a problem, so they are not issues.
 
-## Columns of `issues.tsv`
+## Columns of `common_issues.tsv`
 
 - **issue**, **severity**, **validator**, **standard**: the issue, and where its results come from.
 - **dandisets**: how many Dandisets have at least one result of it.
