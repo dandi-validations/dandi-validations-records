@@ -5,6 +5,8 @@ name: Collect records
 # The records of each capsule tag go to the branch named exactly by it:
 #   capsules.tsv   one row per Dandiset validated with that image
 #   capsules.json  the description of its columns
+#   issues.tsv     one row per issue that those capsules found, the most common first
+#   issues.json    the description of its columns
 # Then code/summary.py summarizes them, one row per capsule tag, and the summary goes to the summary branch:
 #   summary.svg  the table the README embeds
 #   summary.tsv  the same numbers
@@ -68,8 +70,9 @@ jobs:
             else
               git worktree add --quiet --orphan -b "$tag" "$branch"
             fi
-            cp "$records/capsules.tsv" "$records/capsules.json" "$branch/"
-            git -C "$branch" add capsules.tsv capsules.json
+            # Every table that collect writes for the tag, with its sidecar.
+            cp "$records"/*.tsv "$records"/*.json "$branch/"
+            git -C "$branch" add --all
             if git -C "$branch" diff --cached --quiet; then
               echo "$tag: no changes to the records."
               continue

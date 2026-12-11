@@ -11,5 +11,8 @@ The records produced by each `dandi-validation` image are on the branch named ex
 - `capsules.tsv` has one row per Dandiset validated with that image.
   Each row gives the capsule's status (pending, stalled, failed or successful), its inputs, the image's digest, the run's resource usage, and its counts of results by severity.
 - `capsules.json` describes those columns, BIDS-style.
+- `issues.tsv` has one row per issue that those capsules found, with how many Dandisets, results and files have it.
+  It is sorted by how many Dandisets have each issue, so its first rows are the most common issues.
+- `issues.json` describes its columns.
 
 `main` holds only the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand, and [`code/summary.py`](code/summary.py), which draws the summary from them.
