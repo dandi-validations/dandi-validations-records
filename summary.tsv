@@ -1,0 +1,2 @@
+capsule_tag	dandisets	successful	pending	stalled	failed	unknown	without_errors	critical	error	warning	hint	info	assets	files_streamed	files_missing_content	files_with_issues	wall_clock_seconds	peak_rss_bytes	first_capsule	last_capsule
+d0.82.0s0.14.0n0.7.2p4.2.0h6.2.0b3.0.2v0.12.0	14	13	0	0	1	0	1	0	6305	10798	0	2736	2871	2736	0	2648	13719.3	11271237632	2026-12-11T01:35:30+00:00	2026-12-11T01:36:11+00:00

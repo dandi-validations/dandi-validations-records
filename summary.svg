@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="158" viewBox="0 0 1420 158" role="img" aria-labelledby="title desc">
+<title id="title">Summary of the DANDI Validations records</title>
+<desc id="desc">Status and validation results of 14 capsules across 1 capsule tags. Updated 2026-12-12 09:53 UTC.</desc>
+<style>
+  svg { --surface: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+        --grid: #e1e0d9; --track: #ecebe6; --series: #2a78d6; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+          --grid: #2c2c2a; --track: #2c2c2a; --series: #3987e5; }
+  }
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         fill: var(--text-primary); font-size: 13px; }
+  .surface { fill: var(--surface); }
+  .updated { fill: var(--text-secondary); font-size: 12px; }
+  .list { fill: var(--text-secondary); font-size: 12px; }
+  .head { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .num { font-variant-numeric: tabular-nums; }
+  .none { fill: var(--muted); }
+  .rule { stroke: var(--grid); stroke-width: 1; }
+  .track { fill: var(--track); }
+  .bar { fill: var(--series); }
+  .good { fill: #0aac23; }
+  .warning { fill: #fbb315; }
+  .critical { fill: #dc3c3d; }
+  .neutral { fill: var(--muted); }
+</style>
+<rect class="surface" width="1420" height="158" rx="8"/>
+<text class="updated" x="1396" y="140" text-anchor="end">Table last updated: 2026-12-12 09:53 UTC</text>
+<rect class="good" x="24" y="131" width="10" height="10" rx="2"/>
+<text class="updated" x="40" y="140">Successful</text>
+<rect class="critical" x="130" y="131" width="10" height="10" rx="2"/>
+<text class="updated" x="146" y="140">Failed</text>
+<rect class="bar" x="210" y="131" width="10" height="10" rx="2"/>
+<text class="updated" x="226" y="140">Successful capsules without any result of severity critical or error</text>
+<text class="head" x="1000" y="30" text-anchor="middle">Results by severity</text>
+<line class="rule" x1="842" x2="1158" y1="36" y2="36"/>
+<text class="head" x="24" y="52">Capsule tag</text>
+<text class="head" x="370" y="52" text-anchor="middle">Dandisets</text>
+<text class="head" x="415" y="52">Status</text>
+<text class="head" x="743" y="52" text-anchor="middle">Without errors</text>
+<text class="head" x="870" y="52" text-anchor="middle">critical</text>
+<text class="head" x="935" y="52" text-anchor="middle">error</text>
+<text class="head" x="1000" y="52" text-anchor="middle">warning</text>
+<text class="head" x="1065" y="52" text-anchor="middle">hint</text>
+<text class="head" x="1130" y="52" text-anchor="middle">info</text>
+<text class="head" x="1220" y="52" text-anchor="middle">Files with issues</text>
+<text class="head" x="1340" y="52" text-anchor="middle">Newest (UTC)</text>
+<line class="rule" x1="24" x2="1396" y1="58" y2="58"/>
+<text x="24" y="83" text-anchor="start">d0.82.0s0.14.0n0.7.2p4.2.0h6.2.0b3.0.2v0.12.0</text>
+<text x="370" y="83" text-anchor="middle" class="num">14</text>
+<clipPath id="status-0"><rect x="415" y="75" width="220" height="8" rx="4"/></clipPath>
+<g clip-path="url(#status-0)">
+<rect class="good" x="415.0" y="75" width="202.4" height="8"><title>13 successful</title></rect>
+<rect class="critical" x="619.4" y="75" width="15.6" height="8"><title>1 failed</title></rect>
+</g>
+<text x="415" y="99" text-anchor="start" class="list">13 successful · 1 failed</text>
+<rect class="track" x="675" y="75" width="80" height="8" rx="4"/>
+<rect class="bar" x="675" y="75" width="8.0" height="8" rx="4"/>
+<text x="812" y="83" text-anchor="end" class="num">7.7%</text>
+<text x="812" y="99" text-anchor="end" class="num list">1 of 13</text>
+<text x="870" y="83" text-anchor="middle" class="num none">0</text>
+<text x="935" y="83" text-anchor="middle" class="num">6,305</text>
+<text x="1000" y="83" text-anchor="middle" class="num">10.8K</text>
+<text x="1065" y="83" text-anchor="middle" class="num none">0</text>
+<text x="1130" y="83" text-anchor="middle" class="num">2,736</text>
+<text x="1220" y="83" text-anchor="middle" class="num">96.8%</text>
+<text x="1220" y="99" text-anchor="middle" class="num list">2,648 of 2,736</text>
+<text x="1340" y="83" text-anchor="middle" class="num">2026-12-11 01:36</text>
+</svg>
