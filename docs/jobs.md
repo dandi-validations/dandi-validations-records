@@ -2,7 +2,7 @@
 
 Every Dandiset repository of the organization runs its own **Validate** workflow on its own GitHub Actions runner.
 [`code/jobs.py`](../code/jobs.py) lists the runs of all of them, so that the [dashboard](https://dandi-validations.github.io/dandi-validations-dashboard/?view=status)'s Status tab can show them from one file, without asking GitHub about each repository.
-The **Watch jobs** workflow runs it every hour, or later when GitHub is busy.
+The **Watch jobs** workflow runs it every 6 hours, or later when GitHub is busy.
 
 ## Branches
 
