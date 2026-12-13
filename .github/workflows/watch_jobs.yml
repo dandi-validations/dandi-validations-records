@@ -1,0 +1,64 @@
+name: Watch jobs
+
+# Lists the runs of the Validate workflow of every Dandiset repository of the organization with
+# code/jobs.py, for the Status tab of the dashboard, and publishes them to the jobs branch:
+#   jobs.json   every run created in the last 7 days, and any not yet completed, with when they were checked
+#   etags.json  the ETag of each repository's last listing, so that the next run reads only what changed
+# The jobs branch holds a single commit that every run replaces, so it keeps no history of its own.
+# GitHub starts a schedule every 5 minutes at the most often, and later than that when it is busy.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths: [code/jobs.py, .github/workflows/watch_jobs.yml]
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  Watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Read the last snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/previous"
+          if git ls-remote --exit-code --heads origin refs/heads/jobs > /dev/null; then
+            git fetch --quiet --depth 1 origin jobs
+            for file in jobs.json etags.json; do
+              git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/previous/$file" || rm -f "$RUNNER_TEMP/previous/$file"
+            done
+          fi
+
+      - name: List the jobs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python code/jobs.py --output "$RUNNER_TEMP/jobs" --previous "$RUNNER_TEMP/previous"
+
+      - name: Publish the jobs to their branch
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="$RUNNER_TEMP/branches/jobs"
+          git worktree add --quiet --orphan -b jobs "$branch"
+          cp "$RUNNER_TEMP/jobs/jobs.json" "$RUNNER_TEMP/jobs/etags.json" "$branch/"
+          git -C "$branch" add jobs.json etags.json
+          git -C "$branch" commit --quiet -m "List the jobs"
+          git -C "$branch" push --quiet --force origin "HEAD:refs/heads/jobs"
