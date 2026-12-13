@@ -18,3 +18,10 @@ The records produced by each `dandi-validation` image are on the branch named ex
 - `common_issues.json` describes its columns.
 
 `main` holds only the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
+
+## License
+
+The files of `main` are offered under the MIT license, whose text with its copyright notice is in [`LICENSE`](LICENSE).
+
+The repository follows the [REUSE specification](https://reuse.software/), so that the license of every file can be read by a program.
+[`REUSE.toml`](REUSE.toml) names the copyright holder and the license of each file, and [`LICENSES/`](LICENSES) holds the text of each license.
