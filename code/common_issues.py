@@ -173,13 +173,16 @@ def read_state(path: pathlib.Path, /) -> dict[str, dict]:
     return {line["dandiset_id"]: line for line in lines}
 
 
-def update_state(capsules: list[dict], previous: dict[str, dict], /) -> tuple[list[dict], dict[str, int]]:
+def update_state(*, capsules: list[dict], previous: dict[str, dict]) -> tuple[list[dict], dict[str, int]]:
     """The state for these capsules: the previous line of each one that has not changed, and a new line for the rest."""
-    kept, to_read = [], []
+    kept: list[dict] = []
+    to_read: list[dict] = []
     for capsule in capsules:
         line = previous.get(capsule["dandiset_id"])
-        current = line is not None and line["created_at"] == capsule["created_at"] and line["counted_by"] == COUNTED_BY
-        (kept if current else to_read).append(line if current else capsule)
+        if line is not None and line["created_at"] == capsule["created_at"] and line["counted_by"] == COUNTED_BY:
+            kept.append(line)
+        else:
+            to_read.append(capsule)
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as executor:
         read = list(executor.map(read_capsule, to_read))
     state = sorted([*kept, *(line for line in read if line is not None)], key=lambda line: line["dandiset_id"])
@@ -187,7 +190,7 @@ def update_state(capsules: list[dict], previous: dict[str, dict], /) -> tuple[li
     return state, counts
 
 
-def write_state(state: list[dict], path: pathlib.Path, /) -> None:
+def write_state(*, state: list[dict], path: pathlib.Path) -> None:
     path.write_text("".join(json.dumps(line, separators=(",", ":")) + "\n" for line in state))
 
 
@@ -236,7 +239,7 @@ def cell(value: object, /) -> str:
     return text.replace("\t", " ").replace("\n", " ")
 
 
-def write_table(rows: list[dict], directory: pathlib.Path, /) -> None:
+def write_table(*, rows: list[dict], directory: pathlib.Path) -> None:
     lines = ["\t".join(COLUMNS), *("\t".join(cell(row[column]) for column in COLUMNS) for row in rows)]
     (directory / "common_issues.tsv").write_text("\n".join(lines) + "\n")
     sidecar = {column: {"Description": description} for column, description in COLUMNS.items()}
@@ -262,9 +265,10 @@ def main() -> int:
         previous_path = (
             arguments.previous / directory.relative_to(arguments.records) / STATE if arguments.previous else None
         )
-        state, counts = update_state(capsules, read_state(previous_path) if previous_path else {})
-        write_state(state, directory / STATE)
-        write_table(issue_rows(state), directory)
+        previous = read_state(previous_path) if previous_path else {}
+        state, counts = update_state(capsules=capsules, previous=previous)
+        write_state(state=state, path=directory / STATE)
+        write_table(rows=issue_rows(state), directory=directory)
         print(
             f"{directory.name}: {len(capsules)} successful capsules, {counts['kept']} unchanged since the last run, "
             f"{counts['read']} read and {counts['unread']} that could not be read.",

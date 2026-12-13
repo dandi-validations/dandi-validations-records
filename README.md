@@ -1,4 +1,15 @@
-# DANDI Validations (Records)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dandi-validations/dandi-validations/main/branding/dandi-validations-logo.svg" width="160" alt="DANDI Validations logo"/>
+</p>
+
+<h1 align="center">DANDI Validations (Records)</h1>
+
+<p align="center">
+  <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/collect_records.yml"><img alt="Collect records" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/collect_records.yml/badge.svg"></a>
+  <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/watch_jobs.yml"><img alt="Watch jobs" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/watch_jobs.yml/badge.svg"></a>
+  <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/daily_link_checker.yml"><img alt="Daily link checker" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/daily_link_checker.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow.svg"></a>
+</p>
 
 The records of [DANDI Validations](https://github.com/dandi-validations/dandi-validations), a table of every validation capsule of every Dandiset repository of the [dandi-validations](https://github.com/dandi-validations) organization.
 

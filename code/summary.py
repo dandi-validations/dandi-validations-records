@@ -24,7 +24,8 @@ import datetime
 import pathlib
 import re
 import sys
-from xml.sax.saxutils import escape
+import typing
+import xml.sax.saxutils
 
 #: The capsule tag at the end of a capsule's directory name, `pipeline-{pipeline}_tag-{capsule tag}`.
 CAPSULE_TAG = re.compile(r"_tag-(?P<capsule_tag>[A-Za-z0-9_.+-]+)$")
@@ -52,7 +53,7 @@ FIELDS = (
 # ------------------------------------------------------------------------------------------------
 
 
-def given(value: str | None, /) -> bool:
+def given(value: str | None, /) -> typing.TypeGuard[str]:
     """Whether a cell holds a value: neither empty nor `n/a`."""
     return value is not None and value.strip() not in ("", "n/a")
 
@@ -64,7 +65,7 @@ def number(value: str | None, /) -> float | None:
 
 def read_capsules(records: pathlib.Path, /) -> list[dict]:
     """Every capsule of every `capsules.tsv` under a directory."""
-    capsules = []
+    capsules: list[dict] = []
     for table in sorted(records.rglob("capsules.tsv")):
         with table.open(newline="") as stream:
             capsules += csv.DictReader(stream, delimiter="\t")
@@ -76,7 +77,7 @@ def capsule_tag(capsule: dict, /) -> str:
     return match.group("capsule_tag") if match else "unknown"
 
 
-def summarize(tag: str, capsules: list[dict], /) -> dict:
+def summarize(*, tag: str, capsules: list[dict]) -> dict:
     """One row of the summary: the capsules of one capsule tag."""
     row: dict = {"capsule_tag": tag, "dandisets": len({capsule["dandiset_id"] for capsule in capsules})}
     for status in STATUSES:
@@ -101,11 +102,11 @@ def summarize_all(capsules: list[dict], /) -> list[dict]:
     by_tag: dict[str, list[dict]] = {}
     for capsule in capsules:
         by_tag.setdefault(capsule_tag(capsule), []).append(capsule)
-    rows = [summarize(tag, tagged) for tag, tagged in by_tag.items()]
+    rows = [summarize(tag=tag, capsules=tagged) for tag, tagged in by_tag.items()]
     return sorted(rows, key=lambda row: (row["last_capsule"] or "", row["capsule_tag"]), reverse=True)
 
 
-def write_tsv(rows: list[dict], path: pathlib.Path, /) -> None:
+def write_tsv(*, rows: list[dict], path: pathlib.Path) -> None:
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\t", lineterminator="\n", restval="n/a")
         writer.writeheader()
@@ -178,7 +179,7 @@ def compact(value: int | None, /) -> str:
     return f"{rounded:g}{suffix}"
 
 
-def percent(part: int, whole: int, /) -> str:
+def percent(*, part: int, whole: int) -> str:
     return "—" if not whole else f"{100 * part / whole:.1f}%"
 
 
@@ -189,15 +190,17 @@ def when(timestamp: str | None, /) -> str:
     return f"{moment:%Y-%m-%d %H:%M}"
 
 
-def cell(x: int, baseline: int, value: str, anchor: str = "start", numeric: bool = False, listed: bool = False) -> str:
+def cell(
+    *, x: int, baseline: int, value: str, anchor: str = "start", numeric: bool = False, listed: bool = False
+) -> str:
     """One table cell; a missing value or a zero is drawn muted."""
     flags = (("num", numeric), ("list", listed), ("none", value in ("—", "0", "0.0%")))
     classes = " ".join(name for name, on in flags if on)
     attribute = f' class="{classes}"' if classes else ""
-    return f'<text x="{x}" y="{baseline}" text-anchor="{anchor}"{attribute}>{escape(value)}</text>'
+    return f'<text x="{x}" y="{baseline}" text-anchor="{anchor}"{attribute}>{xml.sax.saxutils.escape(value)}</text>'
 
 
-def status_bar(index: int, baseline: int, row: dict, /) -> list[str]:
+def status_bar(*, index: int, baseline: int, row: dict) -> list[str]:
     """A thin bar of the capsules split by status, with the statuses named under it."""
     middle = baseline - 4
     counts = [(status, row[status]) for status in STATUSES if row[status]]
@@ -221,7 +224,7 @@ def status_bar(index: int, baseline: int, row: dict, /) -> list[str]:
         x += drawn + GAP
     parts.append("</g>")
     for offset, line in enumerate(status_lines(row), start=1):
-        parts.append(cell(STATUS_X, baseline + LINE * offset, line, listed=True))
+        parts.append(cell(x=STATUS_X, baseline=baseline + LINE * offset, value=line, listed=True))
     return parts
 
 
@@ -240,7 +243,7 @@ def row_height(row: dict, /) -> int:
     return ROW + LINE * (len(status_lines(row)) - 1)
 
 
-def meter(baseline: int, part: int, whole: int, /) -> list[str]:
+def meter(*, baseline: int, part: int, whole: int) -> list[str]:
     """A bar of the share of successful capsules without errors, with its percentage."""
     middle = baseline - 4
     parts = [f'<rect class="track" x="{CLEAN_X}" y="{middle - 4}" width="{CLEAN_WIDTH}" height="8" rx="4"/>']
@@ -249,12 +252,19 @@ def meter(baseline: int, part: int, whole: int, /) -> list[str]:
         parts.append(f'<rect class="bar" x="{CLEAN_X}" y="{middle - 4}" width="{width:.1f}" height="8" rx="4"/>')
     return [
         *parts,
-        cell(CLEAN_PERCENT_X, baseline, percent(part, whole), "end", numeric=True),
-        cell(CLEAN_PERCENT_X, baseline + LINE, f"{part:,} of {whole:,}", "end", numeric=True, listed=True),
+        cell(x=CLEAN_PERCENT_X, baseline=baseline, value=percent(part=part, whole=whole), anchor="end", numeric=True),
+        cell(
+            x=CLEAN_PERCENT_X,
+            baseline=baseline + LINE,
+            value=f"{part:,} of {whole:,}",
+            anchor="end",
+            numeric=True,
+            listed=True,
+        ),
     ]
 
 
-def legend(y: int, rows: list[dict], /) -> list[str]:
+def legend(*, y: int, rows: list[dict]) -> list[str]:
     """The statuses that appear, by color, then what the bar of Dandisets without errors shows.
 
     Pending and unknown capsules share the neutral color, so they share an entry.
@@ -279,7 +289,7 @@ def legend(y: int, rows: list[dict], /) -> list[str]:
     ]
 
 
-def draw(rows: list[dict], now: datetime.datetime, /) -> str:
+def draw(*, rows: list[dict], now: datetime.datetime) -> str:
     heights = [row_height(row) for row in rows]
     height = TOP + sum(heights) + 48
     dandisets = sum(row["dandisets"] for row in rows)
@@ -297,7 +307,7 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
         f'<rect class="surface" width="{WIDTH}" height="{height}" rx="8"/>',
         f'<text class="updated" x="{WIDTH - 24}" y="{height - 18}" text-anchor="end">'
         f"Table last updated: {now:%Y-%m-%d %H:%M} UTC</text>",
-        *legend(height - 18, rows),
+        *legend(y=height - 18, rows=rows),
     ]
     severities = SEVERITY_X.values()
     lines += [
@@ -321,26 +331,27 @@ def draw(rows: list[dict], now: datetime.datetime, /) -> str:
     for index, (row, height_of_row) in enumerate(zip(rows, heights, strict=True)):
         baseline = top + 19
         top += height_of_row
-        lines.append(cell(NAME_X, baseline, row["capsule_tag"]))
-        lines.append(cell(DANDISETS_X, baseline, compact(row["dandisets"]), "middle", numeric=True))
-        lines += status_bar(index, baseline, row)
-        lines += meter(baseline, row["without_errors"], row["successful"])
-        for severity, x in SEVERITY_X.items():
-            lines.append(cell(x, baseline, compact(row[severity]), "middle", numeric=True))
+        lines.append(cell(x=NAME_X, baseline=baseline, value=row["capsule_tag"]))
         lines.append(
-            cell(FILES_X, baseline, percent(row["files_with_issues"], row["files_streamed"]), "middle", numeric=True)
+            cell(x=DANDISETS_X, baseline=baseline, value=compact(row["dandisets"]), anchor="middle", numeric=True)
         )
+        lines += status_bar(index=index, baseline=baseline, row=row)
+        lines += meter(baseline=baseline, part=row["without_errors"], whole=row["successful"])
+        for severity, x in SEVERITY_X.items():
+            lines.append(cell(x=x, baseline=baseline, value=compact(row[severity]), anchor="middle", numeric=True))
+        files_share = percent(part=row["files_with_issues"], whole=row["files_streamed"])
+        lines.append(cell(x=FILES_X, baseline=baseline, value=files_share, anchor="middle", numeric=True))
         lines.append(
             cell(
-                FILES_X,
-                baseline + LINE,
-                f"{row['files_with_issues']:,} of {row['files_streamed']:,}",
-                "middle",
+                x=FILES_X,
+                baseline=baseline + LINE,
+                value=f"{row['files_with_issues']:,} of {row['files_streamed']:,}",
+                anchor="middle",
                 numeric=True,
                 listed=True,
             )
         )
-        lines.append(cell(LAST_X, baseline, when(row["last_capsule"]), "middle", numeric=True))
+        lines.append(cell(x=LAST_X, baseline=baseline, value=when(row["last_capsule"]), anchor="middle", numeric=True))
         if index < len(rows) - 1:
             lines.append(f'<line class="rule" x1="{NAME_X}" x2="{WIDTH - 24}" y1="{top - 1}" y2="{top - 1}"/>')
     lines.append("</svg>")
@@ -360,8 +371,8 @@ def main() -> int:
     rows = summarize_all(capsules)
     now = datetime.datetime.now(datetime.UTC)
     arguments.output.mkdir(parents=True, exist_ok=True)
-    (arguments.output / "summary.svg").write_text(draw(rows, now))
-    write_tsv(rows, arguments.output / "summary.tsv")
+    (arguments.output / "summary.svg").write_text(draw(rows=rows, now=now))
+    write_tsv(rows=rows, path=arguments.output / "summary.tsv")
     print(f"Drew {len(rows)} capsule tags from {len(capsules)} capsules.", file=sys.stderr)
     return 0
 

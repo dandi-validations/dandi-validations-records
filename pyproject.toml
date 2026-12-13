@@ -10,3 +10,7 @@ target-version = "py314"
 
 [tool.ruff.lint]
 select = ["F", "E", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["code"]

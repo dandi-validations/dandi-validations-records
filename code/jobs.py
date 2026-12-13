@@ -29,6 +29,7 @@ import pathlib
 import re
 import sys
 import time
+import typing
 
 ORGANIZATION = "dandi-validations"
 WORKFLOW = "validate.yml"
@@ -79,7 +80,7 @@ class GitHub:
         self.last_request = 0.0
         self.requests = 0
 
-    def _send(self, path: str, headers: dict, /) -> tuple[int, dict, bytes]:
+    def _send(self, *, path: str, headers: dict) -> tuple[int, dict, bytes]:
         if self.connection is None:
             self.connection = http.client.HTTPSConnection(API_HOST, timeout=60)
         self.connection.request("GET", path, headers=headers)
@@ -87,7 +88,7 @@ class GitHub:
         body = response.read()
         return response.status, {name.lower(): value for name, value in response.getheaders()}, body
 
-    def get(self, path: str, /, etag: str | None = None) -> tuple[int, dict, bytes]:
+    def get(self, *, path: str, etag: str | None = None) -> tuple[int, dict, bytes]:
         """Answer a GET: its status, its headers (lowercased) and its body. Raise `RateLimited` when limited."""
         headers = dict(self.headers)
         if etag:
@@ -100,7 +101,7 @@ class GitHub:
             self.last_request = time.monotonic()
             self.requests += 1
             try:
-                status, response_headers, body = self._send(path, headers)
+                status, response_headers, body = self._send(path=path, headers=headers)
             except http.client.HTTPException, OSError:
                 if self.connection is not None:
                     self.connection.close()
@@ -118,8 +119,8 @@ class GitHub:
             return status, response_headers, body
         raise AssertionError("unreachable")  # pragma: no cover
 
-    def get_json(self, path: str, /) -> object:
-        status, _, body = self.get(path)
+    def get_json(self, path: str, /) -> typing.Any:
+        status, _, body = self.get(path=path)
         if status != 200:
             raise RuntimeError(f"GitHub answered {status} to {path}.")
         return json.loads(body)
@@ -143,7 +144,7 @@ def list_repositories(github: GitHub, /) -> list[str]:
     return sorted(name for name in names if DANDISET_REPOSITORY.fullmatch(name))
 
 
-def run_row(dandiset_id: str, run: dict, /) -> dict:
+def run_row(*, dandiset_id: str, run: dict) -> dict:
     """A run as `jobs.json` gives it, before its job is read."""
     return {
         "dandiset_id": dandiset_id,
@@ -184,7 +185,7 @@ def failed_step(job: dict, /) -> str | None:
     return None
 
 
-def read_job(github: GitHub, row: dict, /) -> None:
+def read_job(*, github: GitHub, row: dict) -> None:
     """Fills in when the run's job started and ended on its runner, and the step that failed, if one did."""
     jobs = github.get_json(f"/repos/{ORGANIZATION}/{row['dandiset_id']}/actions/runs/{row['run_id']}/jobs?per_page=10")
     found = jobs.get("jobs") or []
@@ -202,7 +203,7 @@ def read_job(github: GitHub, row: dict, /) -> None:
 # ------------------------------------------------------------------------------------------------
 
 
-def read_previous(directory: pathlib.Path | None, /, window_days: int) -> tuple[dict, dict]:
+def read_previous(*, directory: pathlib.Path | None, window_days: int) -> tuple[dict, dict]:
     """The ETag and the runs of each repository at the last check, or nothing when it cannot be relied on."""
     if directory is None:
         return {}, {}
@@ -224,7 +225,7 @@ def read_previous(directory: pathlib.Path | None, /, window_days: int) -> tuple[
 # ------------------------------------------------------------------------------------------------
 
 
-def in_window(row: dict, /, since: datetime.datetime) -> bool:
+def in_window(*, row: dict, since: datetime.datetime) -> bool:
     """Whether a run was created within the window, or has yet to complete however old it is."""
     if row["status"] != "completed":
         return True
@@ -233,9 +234,8 @@ def in_window(row: dict, /, since: datetime.datetime) -> bool:
 
 
 def check(
-    github: GitHub,
-    /,
     *,
+    github: GitHub,
     repositories: list[str],
     etags: dict,
     previous: dict,
@@ -261,7 +261,7 @@ def check(
             continue
         path = f"/repos/{ORGANIZATION}/{dandiset_id}/actions/workflows/{WORKFLOW}/runs?per_page={RUNS_PER_LISTING}"
         try:
-            status, headers, body = github.get(path, etag=etags.get(dandiset_id))
+            status, headers, body = github.get(path=path, etag=etags.get(dandiset_id))
         except RateLimited as error:
             print(f"::warning::{error} The remaining repositories keep their previous runs.", file=sys.stderr)
             limited = True
@@ -276,7 +276,7 @@ def check(
         elif status == 200:
             known = {(row["run_id"], row["run_attempt"]): row for row in before}
             for run in json.loads(body).get("workflow_runs", []):
-                row = run_row(dandiset_id, run)
+                row = run_row(dandiset_id=dandiset_id, run=run)
                 old = known.get((row["run_id"], row["run_attempt"]))
                 if old is not None:
                     for field in ("started_at", "completed_at", "failed_step", "job_status"):
@@ -292,12 +292,12 @@ def check(
             unchecked.append(dandiset_id)
             rows += before
     # The newest runs first, so that a rate limit leaves the oldest for next time.
-    rows = sorted((row for row in rows if in_window(row, since)), key=order, reverse=True)
+    rows = sorted((row for row in rows if in_window(row=row, since=since)), key=order, reverse=True)
     for row in rows:
         if limited or not needs_job(row):
             continue
         try:
-            read_job(github, row)
+            read_job(github=github, row=row)
         except RateLimited as error:
             print(f"::warning::{error} The remaining jobs are asked for next time.", file=sys.stderr)
             limited = True
@@ -342,9 +342,11 @@ def main(argv: list[str] | None = None, /) -> int:
     now = datetime.datetime.now(datetime.UTC).replace(microsecond=0)
     since = now - datetime.timedelta(days=arguments.window_days)
     github = GitHub(os.environ.get("GITHUB_TOKEN"))
-    etags, previous = read_previous(arguments.previous, window_days=arguments.window_days)
+    etags, previous = read_previous(directory=arguments.previous, window_days=arguments.window_days)
     repositories = list_repositories(github)
-    rows, new_etags, unchecked = check(github, repositories=repositories, etags=etags, previous=previous, since=since)
+    rows, new_etags, unchecked = check(
+        github=github, repositories=repositories, etags=etags, previous=previous, since=since
+    )
 
     arguments.output.mkdir(parents=True, exist_ok=True)
     checked_at = now.isoformat().replace("+00:00", "Z")
