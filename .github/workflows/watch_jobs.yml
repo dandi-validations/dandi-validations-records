@@ -2,15 +2,16 @@ name: Watch jobs
 
 # Lists the runs of the Validate workflow of every Dandiset repository of the organization with
 # code/jobs.py, for the Status tab of the dashboard, and publishes them to the jobs branch:
-#   jobs.json   every run created in the last 7 days, and any not yet completed, with when they were checked
+#   jobs.json   every run there has been, with when they were checked
 #   etags.json  the ETag of each repository's last listing, so that the next run reads only what changed
 # The jobs branch holds a single commit that every run replaces, so it keeps no history of its own.
-# GitHub starts a schedule every 5 minutes at the most often, and later than that when it is busy.
+# The schedule runs it every hour. A run reads jobs for at most 20 minutes, newest first, and leaves the rest
+# for the next, so the first run of all, with every job to read, takes a few runs to finish.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "41 * * * *"
   push:
     branches: [main]
     paths: [code/jobs.py, .github/workflows/watch_jobs.yml]
@@ -25,7 +26,7 @@ permissions:
 jobs:
   Watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v7

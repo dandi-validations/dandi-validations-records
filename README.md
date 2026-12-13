@@ -28,8 +28,8 @@ The records produced by each `dandi-validation` image are on the branch named ex
   [`docs/common_issues.md`](docs/common_issues.md) describes how issues are counted.
 - `common_issues.json` describes its columns.
 
-The `jobs` branch holds [`jobs.json`](https://raw.githubusercontent.com/dandi-validations/dandi-validations-records/jobs/jobs.json), every run of the Validate workflow of every Dandiset repository over the last 7 days, queued, running or done, which the dashboard's Status tab reads.
+The `jobs` branch holds [`jobs.json`](https://raw.githubusercontent.com/dandi-validations/dandi-validations-records/jobs/jobs.json), every run there has been of the Validate workflow of every Dandiset repository, queued, running or done, which the dashboard's Status tab reads.
 [`docs/jobs.md`](docs/jobs.md) describes its fields.
 
 `main` holds the **Collect records** workflow, which updates the records' branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
-It also holds the **Watch jobs** workflow, which updates the `jobs` branch every 5 minutes with [`code/jobs.py`](code/jobs.py).
+It also holds the **Watch jobs** workflow, which updates the `jobs` branch every hour with [`code/jobs.py`](code/jobs.py).
