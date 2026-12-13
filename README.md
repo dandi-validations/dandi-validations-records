@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/collect_records.yml"><img alt="Collect records" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/collect_records.yml/badge.svg"></a>
+  <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/watch_jobs.yml"><img alt="Watch jobs" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/watch_jobs.yml/badge.svg"></a>
   <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/daily_link_checker.yml"><img alt="Daily link checker" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/daily_link_checker.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow.svg"></a>
 </p>
@@ -27,7 +28,11 @@ The records produced by each `dandi-validation` image are on the branch named ex
   [`docs/common_issues.md`](docs/common_issues.md) describes how issues are counted.
 - `common_issues.json` describes its columns.
 
-`main` holds the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
+The `jobs` branch holds [`jobs.json`](https://raw.githubusercontent.com/dandi-validations/dandi-validations-records/jobs/jobs.json), every run of the Validate workflow of every Dandiset repository over the last 7 days, queued, running or done, which the dashboard's Status tab reads.
+[`docs/jobs.md`](docs/jobs.md) describes its fields.
+
+`main` holds the **Collect records** workflow, which updates the records' branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
+It also holds the **Watch jobs** workflow, which updates the `jobs` branch every 5 minutes with [`code/jobs.py`](code/jobs.py).
 
 ## License
 

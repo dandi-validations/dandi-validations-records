@@ -2,7 +2,7 @@
 
 These follow [CodyCBakerPhD/historia](https://github.com/CodyCBakerPhD/historia/blob/main/AGENTS.md), as those of [dandi-validations](https://github.com/dandi-validations/dandi-validations/blob/main/AGENTS.md) do.
 This repository is not a package.
-`main` holds the Collect records workflow and the scripts in `code/` that it runs, and the records are on the branches it writes.
+`main` holds the Collect records and Watch jobs workflows and the scripts in `code/` that they run, and the records are on the branches they write.
 
 ## Commits and PRs
 
@@ -17,9 +17,9 @@ This repository is not a package.
 
 ## Records
 
-- What the workflow writes is described in several places, which must agree: the header comment of `.github/workflows/collect_records.yml`, `README.md`, the module docstrings in `code/`, `docs/common_issues.md`, `docs/summary.md`, and the column descriptions that the scripts write beside each table. A change to what is written updates all of them in the same PR.
+- What the workflows write is described in several places, which must agree: the header comments of the workflows, `README.md`, the module docstrings in `code/`, the files in `docs/`, and the column descriptions that the scripts write beside each table. A change to what is written updates all of them in the same PR.
 - Change `COUNTED_BY` in `code/common_issues.py` whenever the rules that count issues change, so that every capsule is read again.
-- The scripts in `code/` use the standard library only, since the workflow runs them with the Python it sets up and installs nothing for them. That Python is the version in `pyproject.toml` and `default_language_version` in `.pre-commit-config.yaml`, which change together.
+- The scripts in `code/` use the standard library only, since the workflows run them with the Python it sets up and installs nothing for them. That Python is the version in `pyproject.toml` and `default_language_version` in `.pre-commit-config.yaml`, which change together.
 
 ## Code style
 
@@ -33,3 +33,4 @@ This repository is not a package.
 ## Checking a change
 
 - There are no tests. Check a change to `code/` by running it on the records of a branch, before and after the change, and comparing what it writes. Copy each branch's `capsules.tsv` into its own directory under `--records`, and pass the branches as `--previous` so that `code/common_issues.py` reads only the capsules that changed.
+  `code/jobs.py` asks GitHub for the state of the moment, so check it instead against a stand-in for `GitHub._send` that answers the same requests the same way.
