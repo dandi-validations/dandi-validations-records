@@ -23,6 +23,7 @@ This repository is not a package.
 
 ## Code style
 
+- Require keyword-only arguments `(*, ...)` for multi-input functions. For any function with exactly one caller-supplied parameter (excluding `self` and `cls`), require positional-only usage with the `/` designator.
 - Always add new imports at the top of the file.
 - Use the full module import style (e.g., `import xyz; xyz.abc`) rather than `from xyz import abc`.
 - Prefer assigning return values to named locals before `return` when this improves readability and debugger breakpoint placement.
