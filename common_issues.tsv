@@ -1,94 +1,101 @@
 issue	severity	validator	standard	dandisets	share_of_dandisets	results	files	ids	example_id	example_dandisets
-NWBI.check_subject_age	ERROR	nwbinspector	n/a	33	0.4853	1888	1888	1	NWBI.check_subject_age	000053,000012,000015,000009,000005
-NWBI.check_units_resolution_is_set	WARNING	nwbinspector	n/a	26	0.3824	2116	2116	1	NWBI.check_units_resolution_is_set	000165,000053,000221,000009,000173
-NWBI.check_electrodes_location_allen_ccf	WARNING	nwbinspector	n/a	15	0.2206	10713	1840	1	NWBI.check_electrodes_location_allen_ccf	000165,000221,000021,000022,000060
-pynwb.VectorIndex/description: argument missing	ERROR	pynwb	NWB	14	0.2059	3103	978	38	pynwb.VectorIndex/description (units/spike_times_index): argument missing	000021,000022,000023,000010,000009
-NWBI.check_subject_sex	ERROR	nwbinspector	n/a	14	0.2059	927	927	1	NWBI.check_subject_sex	000053,000012,000060,000043,000036
-NWBI.check_ascending_spike_times	ERROR	nwbinspector	n/a	14	0.2059	735	735	1	NWBI.check_ascending_spike_times	000053,000221,000006,000173,000017
-NWBI.check_intracellular_electrode_cell_id_exists	WARNING	nwbinspector	n/a	13	0.1912	2629	2524	1	NWBI.check_intracellular_electrode_cell_id_exists	000008,000012,000023,000035,000005
-NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	ERROR	nwbinspector	n/a	12	0.1765	638	638	1	NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	000009,000010,000011,000004,000007
-NWBI.check_subject_species_form	ERROR	nwbinspector	n/a	11	0.1618	864	864	1	NWBI.check_subject_species_form	000023,000221,000173,000004,000013
-NWBI.check_regular_timestamps	WARNING	nwbinspector	n/a	9	0.1324	10287	979	1	NWBI.check_regular_timestamps	000221,000053,000021,000022,000005
-NWBI.check_imaging_plane_location_allen_ccf	WARNING	nwbinspector	n/a	9	0.1324	721	721	1	NWBI.check_imaging_plane_location_allen_ccf	000015,000037,000039,000049,000219
-NWBI.check_data_orientation	WARNING	nwbinspector	n/a	9	0.1324	579	483	1	NWBI.check_data_orientation	000036,000037,000039,000004,000049
-NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	9	0.1324	291	291	1	NWBI.check_time_intervals_stop_after_start	000221,000114,000166,000219,000003
-NWBI.check_subject_species_exists	ERROR	nwbinspector	n/a	9	0.1324	132	132	1	NWBI.check_subject_species_exists	000043,000036,000008,000028,000068
-NWBI.check_time_interval_time_columns	WARNING	nwbinspector	n/a	9	0.1324	54	53	1	NWBI.check_time_interval_time_columns	000219,000019,000114,000207,000021
-pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	8	0.1176	2396	953	10	pynwb.VectorIndex (units/electrodes_index): incorrect type - expected 'uint8', got 'int32'	000037,000023,000010,000009,000011
-NWBI.check_timestamps_match_first_dimension	ERROR	nwbinspector	n/a	8	0.1176	234	171	1	NWBI.check_timestamps_match_first_dimension	000036,000017,000039,000049,000050
-pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	7	0.1029	1607	175	37	pynwb.VectorIndex (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000021,000022,000007,000017,000019
-NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	WARNING	nwbinspector	n/a	7	0.1029	724	649	1	NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	000221,000009,000011,000060,000010
-NWBI.check_timestamps_ascending	WARNING	nwbinspector	n/a	7	0.1029	380	208	1	NWBI.check_timestamps_ascending	000060,000006,000017,000219,000010
-pynwb.Units/electrodes_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	6	0.0882	485	485	1	pynwb.Units/electrodes_index (units/electrodes_index): incorrect type - expected 'uint8', got 'int32'	000009,000010,000011,000004,000006
-pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	6	0.0882	485	485	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int32'	000009,000010,000011,000004,000006
-pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	6	0.0882	153	153	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000007,000017,000021,000022,000028
-NWBI.check_subject_weight	ERROR	nwbinspector	n/a	5	0.0735	88	88	1	NWBI.check_subject_weight	000219,000166,000167,000027,000065
-DANDI.NON_DANDI_FILENAME	ERROR	dandi	DANDI-LAYOUT	5	0.0735	70	70	1	DANDI.NON_DANDI_FILENAME	000165,000025,000051,000068,000107
-NWBI.check_table_values_for_dict	WARNING	nwbinspector	n/a	4	0.0588	12734	289	1	NWBI.check_table_values_for_dict	000060,000010,000011,000025
-NWBI.check_resolution	WARNING	nwbinspector	n/a	4	0.0588	346	241	1	NWBI.check_resolution	000005,000006,000009,000019
-NWBI.check_timestamps_without_nans	WARNING	nwbinspector	n/a	4	0.0588	171	86	1	NWBI.check_timestamps_without_nans	000011,000010,000065,000017
-NWBI.check_time_series_data_is_not_empty	WARNING	nwbinspector	n/a	3	0.0441	4801	320	1	NWBI.check_time_series_data_is_not_empty	000023,000219,000065
-pynwb.GENERIC	ERROR	pynwb	n/a	3	0.0441	836	836	1	pynwb.GENERIC	000165,000221,000048
-pynwb.TimeIntervals/tags_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	3	0.0441	565	80	15	pynwb.TimeIntervals/tags_index (intervals/flashes_presentations/tags_index): incorrect type - expected 'uint8', got 'int64'	000021,000022,000019
-pynwb.TimeIntervals/timeseries_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	3	0.0441	548	80	15	pynwb.TimeIntervals/timeseries_index (intervals/flashes_presentations/timeseries_index): incorrect type - expected 'uint8', got 'int64'	000021,000022,000019
-NWBI.check_missing_unit	WARNING	nwbinspector	n/a	3	0.0441	234	234	1	NWBI.check_missing_unit	000039,000049,000050
-NWBI.check_units_table_has_spikes	ERROR	nwbinspector	n/a	3	0.0441	234	234	1	NWBI.check_units_table_has_spikes	000039,000049,000050
-pynwb.Units/obs_intervals_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	3	0.0441	208	208	1	pynwb.Units/obs_intervals_index (units/obs_intervals_index): incorrect type - expected 'uint8', got 'int32'	000010,000011,000005
-NWBI.check_time_series_duration	WARNING	nwbinspector	n/a	3	0.0441	109	55	1	NWBI.check_time_series_duration	000017,000207,000065
-NWBI.check_negative_spike_times	WARNING	nwbinspector	n/a	3	0.0441	14	14	1	NWBI.check_negative_spike_times	000017,000165,000207
-NWBI.check_large_dataset_compression	WARNING	nwbinspector	n/a	3	0.0441	4	4	1	NWBI.check_large_dataset_compression	000034,000028,000065
-DANDI.NON_DANDI_FOLDERNAME	ERROR	dandi	DANDI-LAYOUT	3	0.0441	3	3	1	DANDI.NON_DANDI_FOLDERNAME	000025,000051,000107
-NWBI.check_index_series_points_to_image	WARNING	nwbinspector	n/a	2	0.0294	1198	157	1	NWBI.check_index_series_points_to_image	000036,000037
-NWBI.check_spatial_series_unit	WARNING	nwbinspector	n/a	2	0.0294	311	161	1	NWBI.check_spatial_series_unit	000037,000003
-NWBI.check_intracellular_electrode_location_allen_ccf	WARNING	nwbinspector	n/a	2	0.0294	166	166	1	NWBI.check_intracellular_electrode_location_allen_ccf	000005,000009
-NWBI.check_ids_unique	ERROR	nwbinspector	n/a	2	0.0294	148	148	1	NWBI.check_ids_unique	000060,000010
-pynwb.Units/electrodes_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	2	0.0294	93	93	1	pynwb.Units/electrodes_index (units/electrodes_index): incorrect type - expected 'uint8', got 'int64'	000007,000017
-NWBI.check_image_series_external_file_relative	WARNING	nwbinspector	n/a	2	0.0294	64	32	1	NWBI.check_image_series_external_file_relative	000219,000065
-NWBI.check_image_series_external_file_valid	ERROR	nwbinspector	n/a	2	0.0294	62	32	1	NWBI.check_image_series_external_file_valid	000219,000167
-NWBI.check_roi_response_series_dims	ERROR	nwbinspector	n/a	2	0.0294	60	58	1	NWBI.check_roi_response_series_dims	000036,000144
-BIDS.JSON_KEY_RECOMMENDED	HINT	bids-validator-deno	BIDS	2	0.0294	10	2	1	BIDS.JSON_KEY_RECOMMENDED	000052,000058
-BIDS.JSON_INVALID	ERROR	bids-validator-deno	BIDS	2	0.0294	6	4	1	BIDS.JSON_INVALID	000052,000058
-BIDS.JSON_KEY_REQUIRED	ERROR	bids-validator-deno	BIDS	2	0.0294	4	2	1	BIDS.JSON_KEY_REQUIRED	000052,000058
-NWBI.check_spatial_series_dims	ERROR	nwbinspector	n/a	2	0.0294	4	2	1	NWBI.check_spatial_series_dims	000065,000206
-BIDS.NOT_INCLUDED	ERROR	bids-validator-deno	BIDS	2	0.0294	2	2	1	BIDS.NOT_INCLUDED	000052,000058
-BIDS.NO_AUTHORS	HINT	bids-validator-deno	BIDS	2	0.0294	2	2	1	BIDS.NO_AUTHORS	000052,000058
-BIDS.README_FILE_MISSING	HINT	bids-validator-deno	BIDS	2	0.0294	2	2	1	BIDS.README_FILE_MISSING	000052,000058
-BIDS.TOO_FEW_AUTHORS	HINT	bids-validator-deno	BIDS	2	0.0294	2	2	1	BIDS.TOO_FEW_AUTHORS	000052,000058
-BIDS.UNKNOWN_BIDS_VERSION	HINT	bids-validator-deno	BIDS	2	0.0294	2	2	1	BIDS.UNKNOWN_BIDS_VERSION	000052,000058
-pynwb.IndexSeries/data: incorrect type - expected 'uint32', got 'int32'	ERROR	pynwb	NWB	1	0.0147	798	57	14	pynwb.IndexSeries/data (stimulus/presentation/conspecifics/data): incorrect type - expected 'uint32', got 'int32'	000036
-NWBI.check_electrical_series_unscaled_data	WARNING	nwbinspector	n/a	1	0.0147	572	572	1	NWBI.check_electrical_series_unscaled_data	000165
-pynwb.IndexSeries/data: incorrect type - expected 'uint32', got 'int64'	ERROR	pynwb	NWB	1	0.0147	400	100	4	pynwb.IndexSeries/data (stimulus/presentation/gabors/data): incorrect type - expected 'uint32', got 'int64'	000037
-pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0147	318	318	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000023
-NWBI.check_time_intervals_start_time_not_constant	ERROR	nwbinspector	n/a	1	0.0147	263	263	1	NWBI.check_time_intervals_start_time_not_constant	000221
-NWBI.check_rate_not_below_threshold	WARNING	nwbinspector	n/a	1	0.0147	78	39	1	NWBI.check_rate_not_below_threshold	000017
-pynwb.TwoPhotonSeries/data/unit: argument missing	ERROR	pynwb	NWB	1	0.0147	62	62	1	pynwb.TwoPhotonSeries/data/unit (acquisition/motion_corrected_ci_movie/data): argument missing	000219
-pynwb.ImageSeries/data: argument missing	ERROR	pynwb	NWB	1	0.0147	61	31	2	pynwb.ImageSeries/data (acquisition/behavior_cam_22983298): argument missing	000219
-pynwb.Units/obs_intervals_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	1	0.0147	54	54	1	pynwb.Units/obs_intervals_index (units/obs_intervals_index): incorrect type - expected 'uint8', got 'int64'	000007
-pynwb.root/general/experimenter: incorrect shape - expected an array of shape '[None]', got non-array data	ERROR	pynwb	NWB	1	0.0147	53	53	1	pynwb.root/general/experimenter (general/experimenter): incorrect shape - expected an array of shape '[None]', got non-array data 'Mike Economo'	000006
-pynwb.root/general/related_publications: incorrect shape - expected an array of shape '[None]', got non-array data	ERROR	pynwb	NWB	1	0.0147	53	53	1	pynwb.root/general/related_publications (general/related_publications): incorrect shape - expected an array of shape '[None]', got non-array data 'doi:10.1038/s41586-018-0642-9'	000006
-NWBI.check_spike_times_not_in_unobserved_interval	WARNING	nwbinspector	n/a	1	0.0147	45	45	1	NWBI.check_spike_times_not_in_unobserved_interval	000011
-pynwb.ElementIdentifiers: incorrect type - expected 'int32', got 'int16'	ERROR	pynwb	NWB	1	0.0147	38	19	2	pynwb.ElementIdentifiers (intervals/recognition_table/id): incorrect type - expected 'int32', got 'int16'	000207
-pynwb.TimeIntervals/id: incorrect type - expected 'int32', got 'int16'	ERROR	pynwb	NWB	1	0.0147	38	19	2	pynwb.TimeIntervals/id (intervals/recognition_table/id): incorrect type - expected 'int32', got 'int16'	000207
-pynwb.DynamicTableRegion: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0147	19	19	1	pynwb.DynamicTableRegion (units/electrodes): incorrect type - expected 'int32', got 'int8'	000207
-pynwb.ElementIdentifiers: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0147	19	19	1	pynwb.ElementIdentifiers (intervals/encoding_table/id): incorrect type - expected 'int32', got 'int8'	000207
-pynwb.TimeIntervals/id: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0147	19	19	1	pynwb.TimeIntervals/id (intervals/encoding_table/id): incorrect type - expected 'int32', got 'int8'	000207
-pynwb.Units/electrodes: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0147	19	19	1	pynwb.Units/electrodes (units/electrodes): incorrect type - expected 'int32', got 'int8'	000207
-NWBI.check_roi_response_series_link_to_plane_segmentation	WARNING	nwbinspector	n/a	1	0.0147	16	16	1	NWBI.check_roi_response_series_link_to_plane_segmentation	000114
-pynwb.DynamicTableRegion: incorrect shape - expected '[*]', got '(1, 1)'	ERROR	pynwb	NWB	1	0.0147	16	16	1	pynwb.DynamicTableRegion (general/fiber_photometry/fibers/fluorophores): incorrect shape - expected '[*]', got '(1, 1)'	000114
-pynwb.fibers/fluorophores: incorrect shape - expected '[*]', got '(1, 1)'	ERROR	pynwb	NWB	1	0.0147	16	16	1	pynwb.fibers/fluorophores (general/fiber_photometry/fibers/fluorophores): incorrect shape - expected '[*]', got '(1, 1)'	000114
-pynwb.Subject/date_of_birth: Datetime is missing required timezone information.	ERROR	pynwb	NWB	1	0.0147	5	5	1	pynwb.Subject/date_of_birth (general/subject/date_of_birth): Datetime is missing required timezone information.	000043
-BIDS.TSV_COLUMN_MISSING	ERROR	bids-validator-deno	BIDS	1	0.0147	4	2	1	BIDS.TSV_COLUMN_MISSING	000052
-pynwb.NwbImageSeries/data: argument missing	ERROR	pynwb	NWB	1	0.0147	3	1	3	pynwb.NwbImageSeries/data (processing/video_files/video/20170203_KIB_01_s1.1.h264): argument missing	000065
-pynwb.SpatialSeries/data: incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(112514, 4)'	ERROR	pynwb	NWB	1	0.0147	3	1	3	pynwb.SpatialSeries/data (processing/behavior/position/series_0/data): incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(112514, 4)'	000065
-pynwb.BehavioralEvents: missing data type TimeSeries	ERROR	pynwb	NWB	1	0.0147	2	2	1	pynwb.BehavioralEvents (acquisition/BehavioralEvents): missing data type TimeSeries	000011
-BIDS.EXTENSION_MISMATCH	ERROR	bids-validator-deno	BIDS	1	0.0147	1	1	1	BIDS.EXTENSION_MISMATCH	000052
-BIDS.PARTICIPANT_ID_MISMATCH	ERROR	bids-validator-deno	BIDS	1	0.0147	1	1	1	BIDS.PARTICIPANT_ID_MISMATCH	000052
-BIDS.SUBJECT_FOLDERS	HINT	bids-validator-deno	BIDS	1	0.0147	1	1	1	BIDS.SUBJECT_FOLDERS	000058
-DANDI.BIDSIGNORE_DANDISET_YAML	HINT	dandi	DANDI-LAYOUT	1	0.0147	1	1	1	DANDI.BIDSIGNORE_DANDISET_YAML	000058
-NWBI.During io.read(), an error occurred: builtins.ValueError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	1	0.0147	1	1	1	NWBI.During io.read(), an error occurred: builtins.ValueError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000048
-NWBI.check_electrical_series_dims	ERROR	nwbinspector	n/a	1	0.0147	1	1	1	NWBI.check_electrical_series_dims	000065
-NWBI.check_subject_id_exists	ERROR	nwbinspector	n/a	1	0.0147	1	1	1	NWBI.check_subject_id_exists	000107
-pynwb.GENERIC	ERROR	dandi	n/a	1	0.0147	1	1	1	pynwb.GENERIC	000027
-pynwb.SpatialSeries/data: incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(2, 6241)'	ERROR	pynwb	NWB	1	0.0147	1	1	1	pynwb.SpatialSeries/data (processing/behavior/Position/SpatialSeries/data): incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(2, 6241)'	000206
-pynwb.Spectrum/help: argument missing	ERROR	pynwb	NWB	1	0.0147	1	1	1	pynwb.Spectrum/help (processing/ecephys/spectrum): argument missing	000019
-pynwb.TimeSeries/data/unit: argument missing	ERROR	pynwb	NWB	1	0.0147	1	1	1	pynwb.TimeSeries/data/unit (processing/camera_sample_frame_counts/camera_frame_counts/data): argument missing	000065
+NWBI.check_subject_age	ERROR	nwbinspector	n/a	42	0.4667	4255	4255	1	NWBI.check_subject_age	000217,000212,000053,000012,000015
+NWBI.check_units_resolution_is_set	WARNING	nwbinspector	n/a	34	0.3778	2255	2255	1	NWBI.check_units_resolution_is_set	000165,000053,000221,000009,000173
+NWBI.check_subject_sex	ERROR	nwbinspector	n/a	22	0.2444	2328	2328	1	NWBI.check_subject_sex	000217,000053,000012,000117,000060
+NWBI.check_intracellular_electrode_cell_id_exists	WARNING	nwbinspector	n/a	21	0.2333	9092	8779	1	NWBI.check_intracellular_electrode_cell_id_exists	000020,000008,000142,000117,000109
+pynwb.VectorIndex/description: argument missing	ERROR	pynwb	NWB	19	0.2111	8987	6862	38	pynwb.VectorIndex/description (general/intracellular_ephys/sweep_table/series_index): argument missing	000020,000142,000021,000022,000109
+NWBI.check_electrodes_location_allen_ccf	WARNING	nwbinspector	n/a	18	0.2	13518	1942	1	NWBI.check_electrodes_location_allen_ccf	000165,000231,000221,000021,000022
+NWBI.check_subject_species_form	ERROR	nwbinspector	n/a	18	0.2	3614	3614	1	NWBI.check_subject_species_form	000217,000142,000109,000023,000209
+NWBI.check_ascending_spike_times	ERROR	nwbinspector	n/a	17	0.1889	744	744	1	NWBI.check_ascending_spike_times	000053,000221,000006,000173,000017
+NWBI.check_regular_timestamps	WARNING	nwbinspector	n/a	16	0.1778	14689	2071	1	NWBI.check_regular_timestamps	000221,000212,000053,000021,000022
+NWBI.check_subject_species_exists	ERROR	nwbinspector	n/a	15	0.1667	1013	1013	1	NWBI.check_subject_species_exists	000045,000117,000043,000036,000122
+pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	12	0.1333	8189	6746	10	pynwb.VectorIndex (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000020,000037,000142,000109,000023
+NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	ERROR	nwbinspector	n/a	12	0.1333	638	638	1	NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	000009,000010,000011,000004,000007
+NWBI.check_timestamps_match_first_dimension	ERROR	nwbinspector	n/a	11	0.1222	4307	755	1	NWBI.check_timestamps_match_first_dimension	000045,000168,000036,000149,000017
+NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	11	0.1222	719	408	1	NWBI.check_time_intervals_stop_after_start	000231,000221,000114,000166,000219
+NWBI.check_data_orientation	WARNING	nwbinspector	n/a	10	0.1111	1923	650	1	NWBI.check_data_orientation	000168,000036,000037,000039,000004
+NWBI.check_imaging_plane_location_allen_ccf	WARNING	nwbinspector	n/a	9	0.1	721	721	1	NWBI.check_imaging_plane_location_allen_ccf	000015,000037,000039,000049,000219
+NWBI.check_time_interval_time_columns	WARNING	nwbinspector	n/a	9	0.1	54	53	1	NWBI.check_time_interval_time_columns	000219,000019,000114,000207,000021
+NWBI.check_time_series_data_is_not_empty	WARNING	nwbinspector	n/a	8	0.0889	64288	6108	1	NWBI.check_time_series_data_is_not_empty	000020,000142,000109,000023,000209
+NWBI.check_subject_weight	ERROR	nwbinspector	n/a	8	0.0889	2026	2026	1	NWBI.check_subject_weight	000045,000219,000166,000061,000167
+pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	8	0.0889	1698	266	38	pynwb.VectorIndex (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000021,000022,000007,000017,000228
+NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	WARNING	nwbinspector	n/a	7	0.0778	724	649	1	NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	000221,000009,000011,000060,000010
+NWBI.check_timestamps_ascending	WARNING	nwbinspector	n/a	7	0.0778	380	208	1	NWBI.check_timestamps_ascending	000060,000006,000017,000219,000010
+pynwb.Units/electrodes_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	6	0.0667	485	485	1	pynwb.Units/electrodes_index (units/electrodes_index): incorrect type - expected 'uint8', got 'int32'	000009,000010,000011,000004,000006
+pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	6	0.0667	485	485	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int32'	000009,000010,000011,000004,000006
+DANDI.NON_DANDI_FILENAME	ERROR	dandi	DANDI-LAYOUT	6	0.0667	240	240	1	DANDI.NON_DANDI_FILENAME	000168,000165,000025,000051,000068
+pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	6	0.0667	153	153	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000007,000017,000021,000022,000028
+pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	5	0.0556	6111	6111	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000020,000142,000109,000023,000209
+NWBI.check_table_values_for_dict	WARNING	nwbinspector	n/a	4	0.0444	12734	289	1	NWBI.check_table_values_for_dict	000060,000010,000011,000025
+NWBI.check_spatial_series_unit	WARNING	nwbinspector	n/a	4	0.0444	5004	1289	1	NWBI.check_spatial_series_unit	000231,000212,000037,000003
+NWBI.check_image_series_external_file_valid	ERROR	nwbinspector	n/a	4	0.0444	1406	1376	1	NWBI.check_image_series_external_file_valid	000045,000231,000219,000167
+NWBI.check_resolution	WARNING	nwbinspector	n/a	4	0.0444	346	241	1	NWBI.check_resolution	000005,000006,000009,000019
+NWBI.check_time_series_duration	WARNING	nwbinspector	n/a	4	0.0444	231	177	1	NWBI.check_time_series_duration	000217,000017,000207,000065
+DANDI.NON_DANDI_FOLDERNAME	ERROR	dandi	DANDI-LAYOUT	4	0.0444	173	173	1	DANDI.NON_DANDI_FOLDERNAME	000168,000025,000051,000107
+NWBI.check_timestamps_without_nans	WARNING	nwbinspector	n/a	4	0.0444	171	86	1	NWBI.check_timestamps_without_nans	000011,000010,000065,000017
+NWBI.check_negative_spike_times	WARNING	nwbinspector	n/a	4	0.0444	36	36	1	NWBI.check_negative_spike_times	000231,000017,000165,000207
+NWBI.check_roi_response_series_dims	ERROR	nwbinspector	n/a	3	0.0333	1404	225	1	NWBI.check_roi_response_series_dims	000168,000036,000144
+pynwb.GENERIC	ERROR	pynwb	n/a	3	0.0333	836	836	1	pynwb.GENERIC	000165,000221,000048
+pynwb.TimeIntervals/tags_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	3	0.0333	565	80	15	pynwb.TimeIntervals/tags_index (intervals/flashes_presentations/tags_index): incorrect type - expected 'uint8', got 'int64'	000021,000022,000019
+pynwb.TimeIntervals/timeseries_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	3	0.0333	548	80	15	pynwb.TimeIntervals/timeseries_index (intervals/flashes_presentations/timeseries_index): incorrect type - expected 'uint8', got 'int64'	000021,000022,000019
+NWBI.check_missing_unit	WARNING	nwbinspector	n/a	3	0.0333	234	234	1	NWBI.check_missing_unit	000039,000049,000050
+NWBI.check_units_table_has_spikes	ERROR	nwbinspector	n/a	3	0.0333	234	234	1	NWBI.check_units_table_has_spikes	000039,000049,000050
+pynwb.Units/obs_intervals_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	3	0.0333	208	208	1	pynwb.Units/obs_intervals_index (units/obs_intervals_index): incorrect type - expected 'uint8', got 'int32'	000010,000011,000005
+NWBI.check_large_dataset_compression	WARNING	nwbinspector	n/a	3	0.0333	4	4	1	NWBI.check_large_dataset_compression	000034,000028,000065
+pynwb.ImageSeries/data: argument missing	ERROR	pynwb	NWB	2	0.0222	11727	5864	3	pynwb.ImageSeries/data (acquisition/camera_raw): argument missing	000045,000219
+NWBI.check_index_series_points_to_image	WARNING	nwbinspector	n/a	2	0.0222	1198	157	1	NWBI.check_index_series_points_to_image	000036,000037
+NWBI.check_rate_not_below_threshold	WARNING	nwbinspector	n/a	2	0.0222	200	161	1	NWBI.check_rate_not_below_threshold	000217,000017
+NWBI.check_intracellular_electrode_location_allen_ccf	WARNING	nwbinspector	n/a	2	0.0222	166	166	1	NWBI.check_intracellular_electrode_location_allen_ccf	000005,000009
+NWBI.check_ids_unique	ERROR	nwbinspector	n/a	2	0.0222	148	148	1	NWBI.check_ids_unique	000060,000010
+pynwb.Units/electrodes_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	2	0.0222	93	93	1	pynwb.Units/electrodes_index (units/electrodes_index): incorrect type - expected 'uint8', got 'int64'	000007,000017
+NWBI.check_image_series_external_file_relative	WARNING	nwbinspector	n/a	2	0.0222	64	32	1	NWBI.check_image_series_external_file_relative	000219,000065
+NWBI.check_spike_times_not_in_unobserved_interval	WARNING	nwbinspector	n/a	2	0.0222	48	48	1	NWBI.check_spike_times_not_in_unobserved_interval	000011,000070
+BIDS.JSON_KEY_RECOMMENDED	HINT	bids-validator-deno	BIDS	2	0.0222	10	2	1	BIDS.JSON_KEY_RECOMMENDED	000052,000058
+NWBI.check_electrical_series_dims	ERROR	nwbinspector	n/a	2	0.0222	7	4	1	NWBI.check_electrical_series_dims	000149,000065
+BIDS.JSON_INVALID	ERROR	bids-validator-deno	BIDS	2	0.0222	6	4	1	BIDS.JSON_INVALID	000052,000058
+BIDS.JSON_KEY_REQUIRED	ERROR	bids-validator-deno	BIDS	2	0.0222	4	2	1	BIDS.JSON_KEY_REQUIRED	000052,000058
+NWBI.check_spatial_series_dims	ERROR	nwbinspector	n/a	2	0.0222	4	2	1	NWBI.check_spatial_series_dims	000065,000206
+BIDS.NOT_INCLUDED	ERROR	bids-validator-deno	BIDS	2	0.0222	2	2	1	BIDS.NOT_INCLUDED	000052,000058
+BIDS.NO_AUTHORS	HINT	bids-validator-deno	BIDS	2	0.0222	2	2	1	BIDS.NO_AUTHORS	000052,000058
+BIDS.README_FILE_MISSING	HINT	bids-validator-deno	BIDS	2	0.0222	2	2	1	BIDS.README_FILE_MISSING	000052,000058
+BIDS.TOO_FEW_AUTHORS	HINT	bids-validator-deno	BIDS	2	0.0222	2	2	1	BIDS.TOO_FEW_AUTHORS	000052,000058
+BIDS.UNKNOWN_BIDS_VERSION	HINT	bids-validator-deno	BIDS	2	0.0222	2	2	1	BIDS.UNKNOWN_BIDS_VERSION	000052,000058
+NWBI.During io.read(), an error occurred: hdmf.build.errors.ConstructError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	1	0.0111	4691	4691	1	NWBI.During io.read(), an error occurred: hdmf.build.errors.ConstructError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000045
+pynwb.TimeSeries/timestamps/interval: incorrect type - expected 'int32', got 'float64'	ERROR	pynwb	NWB	1	0.0111	3123	1013	4	pynwb.TimeSeries/timestamps/interval (processing/behavior/Egg/timestamps.interval): incorrect type - expected 'int32', got 'float64'	000212
+pynwb.SpatialSeries/timestamps/interval: incorrect type - expected 'int32', got 'float64'	ERROR	pynwb	NWB	1	0.0111	1013	1013	1	pynwb.SpatialSeries/timestamps/interval (processing/behavior/Position/SpatialSeries/timestamps.interval): incorrect type - expected 'int32', got 'float64'	000212
+pynwb.IndexSeries/data: incorrect type - expected 'uint32', got 'int32'	ERROR	pynwb	NWB	1	0.0111	798	57	14	pynwb.IndexSeries/data (stimulus/presentation/conspecifics/data): incorrect type - expected 'uint32', got 'int32'	000036
+NWBI.check_electrical_series_unscaled_data	WARNING	nwbinspector	n/a	1	0.0111	572	572	1	NWBI.check_electrical_series_unscaled_data	000165
+pynwb.IndexSeries/data: incorrect type - expected 'uint32', got 'int64'	ERROR	pynwb	NWB	1	0.0111	400	100	4	pynwb.IndexSeries/data (stimulus/presentation/gabors/data): incorrect type - expected 'uint32', got 'int64'	000037
+NWBI.check_time_intervals_start_time_not_constant	ERROR	nwbinspector	n/a	1	0.0111	263	263	1	NWBI.check_time_intervals_start_time_not_constant	000221
+NWBI.check_sweeptable_deprecated	WARNING	nwbinspector	n/a	1	0.0111	170	170	1	NWBI.check_sweeptable_deprecated	000168
+pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	1	0.0111	91	91	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int64'	000228
+pynwb.TwoPhotonSeries/data/unit: argument missing	ERROR	pynwb	NWB	1	0.0111	62	62	1	pynwb.TwoPhotonSeries/data/unit (acquisition/motion_corrected_ci_movie/data): argument missing	000219
+pynwb.Units/obs_intervals_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	1	0.0111	54	54	1	pynwb.Units/obs_intervals_index (units/obs_intervals_index): incorrect type - expected 'uint8', got 'int64'	000007
+pynwb.root/general/experimenter: incorrect shape - expected an array of shape '[None]', got non-array data	ERROR	pynwb	NWB	1	0.0111	53	53	1	pynwb.root/general/experimenter (general/experimenter): incorrect shape - expected an array of shape '[None]', got non-array data 'Mike Economo'	000006
+pynwb.root/general/related_publications: incorrect shape - expected an array of shape '[None]', got non-array data	ERROR	pynwb	NWB	1	0.0111	53	53	1	pynwb.root/general/related_publications (general/related_publications): incorrect shape - expected an array of shape '[None]', got non-array data 'doi:10.1038/s41586-018-0642-9'	000006
+pynwb.ElementIdentifiers: incorrect type - expected 'int32', got 'int16'	ERROR	pynwb	NWB	1	0.0111	38	19	2	pynwb.ElementIdentifiers (intervals/recognition_table/id): incorrect type - expected 'int32', got 'int16'	000207
+pynwb.TimeIntervals/id: incorrect type - expected 'int32', got 'int16'	ERROR	pynwb	NWB	1	0.0111	38	19	2	pynwb.TimeIntervals/id (intervals/recognition_table/id): incorrect type - expected 'int32', got 'int16'	000207
+pynwb.DynamicTableRegion: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0111	19	19	1	pynwb.DynamicTableRegion (units/electrodes): incorrect type - expected 'int32', got 'int8'	000207
+pynwb.ElementIdentifiers: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0111	19	19	1	pynwb.ElementIdentifiers (intervals/encoding_table/id): incorrect type - expected 'int32', got 'int8'	000207
+pynwb.TimeIntervals/id: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0111	19	19	1	pynwb.TimeIntervals/id (intervals/encoding_table/id): incorrect type - expected 'int32', got 'int8'	000207
+pynwb.Units/electrodes: incorrect type - expected 'int32', got 'int8'	ERROR	pynwb	NWB	1	0.0111	19	19	1	pynwb.Units/electrodes (units/electrodes): incorrect type - expected 'int32', got 'int8'	000207
+NWBI.check_roi_response_series_link_to_plane_segmentation	WARNING	nwbinspector	n/a	1	0.0111	16	16	1	NWBI.check_roi_response_series_link_to_plane_segmentation	000114
+pynwb.DynamicTableRegion: incorrect shape - expected '[*]', got '(1, 1)'	ERROR	pynwb	NWB	1	0.0111	16	16	1	pynwb.DynamicTableRegion (general/fiber_photometry/fibers/fluorophores): incorrect shape - expected '[*]', got '(1, 1)'	000114
+pynwb.fibers/fluorophores: incorrect shape - expected '[*]', got '(1, 1)'	ERROR	pynwb	NWB	1	0.0111	16	16	1	pynwb.fibers/fluorophores (general/fiber_photometry/fibers/fluorophores): incorrect shape - expected '[*]', got '(1, 1)'	000114
+NWBI.check_image_series_data_size	WARNING	nwbinspector	n/a	1	0.0111	12	4	1	NWBI.check_image_series_data_size	000149
+pynwb.Subject/date_of_birth: Datetime is missing required timezone information.	ERROR	pynwb	NWB	1	0.0111	5	5	1	pynwb.Subject/date_of_birth (general/subject/date_of_birth): Datetime is missing required timezone information.	000043
+BIDS.TSV_COLUMN_MISSING	ERROR	bids-validator-deno	BIDS	1	0.0111	4	2	1	BIDS.TSV_COLUMN_MISSING	000052
+pynwb.NwbImageSeries/data: argument missing	ERROR	pynwb	NWB	1	0.0111	3	1	3	pynwb.NwbImageSeries/data (processing/video_files/video/20170203_KIB_01_s1.1.h264): argument missing	000065
+pynwb.SpatialSeries/data: incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(112514, 4)'	ERROR	pynwb	NWB	1	0.0111	3	1	3	pynwb.SpatialSeries/data (processing/behavior/position/series_0/data): incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(112514, 4)'	000065
+pynwb.BehavioralEvents: missing data type TimeSeries	ERROR	pynwb	NWB	1	0.0111	2	2	1	pynwb.BehavioralEvents (acquisition/BehavioralEvents): missing data type TimeSeries	000011
+pynwb.Position: missing data type SpatialSeries	ERROR	pynwb	NWB	1	0.0111	2	1	1	pynwb.Position (processing/behavior/Position): missing data type SpatialSeries	000149
+BIDS.EXTENSION_MISMATCH	ERROR	bids-validator-deno	BIDS	1	0.0111	1	1	1	BIDS.EXTENSION_MISMATCH	000052
+BIDS.PARTICIPANT_ID_MISMATCH	ERROR	bids-validator-deno	BIDS	1	0.0111	1	1	1	BIDS.PARTICIPANT_ID_MISMATCH	000052
+BIDS.SUBJECT_FOLDERS	HINT	bids-validator-deno	BIDS	1	0.0111	1	1	1	BIDS.SUBJECT_FOLDERS	000058
+DANDI.BIDSIGNORE_DANDISET_YAML	HINT	dandi	DANDI-LAYOUT	1	0.0111	1	1	1	DANDI.BIDSIGNORE_DANDISET_YAML	000058
+NWBI.During io.read(), an error occurred: builtins.ValueError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	1	0.0111	1	1	1	NWBI.During io.read(), an error occurred: builtins.ValueError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000048
+NWBI.check_subject_id_exists	ERROR	nwbinspector	n/a	1	0.0111	1	1	1	NWBI.check_subject_id_exists	000107
+pynwb.GENERIC	ERROR	dandi	n/a	1	0.0111	1	1	1	pynwb.GENERIC	000027
+pynwb.SpatialSeries/data: incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(2, 6241)'	ERROR	pynwb	NWB	1	0.0111	1	1	1	pynwb.SpatialSeries/data (processing/behavior/Position/SpatialSeries/data): incorrect shape - expected '[*] or [*, 1] or [*, 2] or [*, 3]', got '(2, 6241)'	000206
+pynwb.Spectrum/help: argument missing	ERROR	pynwb	NWB	1	0.0111	1	1	1	pynwb.Spectrum/help (processing/ecephys/spectrum): argument missing	000019
+pynwb.TimeSeries/data/unit: argument missing	ERROR	pynwb	NWB	1	0.0111	1	1	1	pynwb.TimeSeries/data/unit (processing/camera_sample_frame_counts/camera_frame_counts/data): argument missing	000065
