@@ -175,11 +175,14 @@ def read_state(path: pathlib.Path, /) -> dict[str, dict]:
 
 def update_state(capsules: list[dict], previous: dict[str, dict], /) -> tuple[list[dict], dict[str, int]]:
     """The state for these capsules: the previous line of each one that has not changed, and a new line for the rest."""
-    kept, to_read = [], []
+    kept: list[dict] = []
+    to_read: list[dict] = []
     for capsule in capsules:
         line = previous.get(capsule["dandiset_id"])
-        current = line is not None and line["created_at"] == capsule["created_at"] and line["counted_by"] == COUNTED_BY
-        (kept if current else to_read).append(line if current else capsule)
+        if line is not None and line["created_at"] == capsule["created_at"] and line["counted_by"] == COUNTED_BY:
+            kept.append(line)
+        else:
+            to_read.append(capsule)
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as executor:
         read = list(executor.map(read_capsule, to_read))
     state = sorted([*kept, *(line for line in read if line is not None)], key=lambda line: line["dandiset_id"])

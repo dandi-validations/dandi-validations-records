@@ -1,0 +1,12 @@
+# Dependabot opens a pull request when an action that a workflow pins has a newer release.
+# pre-commit.ci keeps the hooks of .pre-commit-config.yaml current.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "quarterly"
+    rebase-strategy: "disabled"
+    assignees:
+      - "CodyCBakerPhD"
+    labels: []

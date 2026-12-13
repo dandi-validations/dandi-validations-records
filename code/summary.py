@@ -24,7 +24,8 @@ import datetime
 import pathlib
 import re
 import sys
-from xml.sax.saxutils import escape
+import typing
+import xml.sax.saxutils
 
 #: The capsule tag at the end of a capsule's directory name, `pipeline-{pipeline}_tag-{capsule tag}`.
 CAPSULE_TAG = re.compile(r"_tag-(?P<capsule_tag>[A-Za-z0-9_.+-]+)$")
@@ -52,7 +53,7 @@ FIELDS = (
 # ------------------------------------------------------------------------------------------------
 
 
-def given(value: str | None, /) -> bool:
+def given(value: str | None, /) -> typing.TypeGuard[str]:
     """Whether a cell holds a value: neither empty nor `n/a`."""
     return value is not None and value.strip() not in ("", "n/a")
 
@@ -64,7 +65,7 @@ def number(value: str | None, /) -> float | None:
 
 def read_capsules(records: pathlib.Path, /) -> list[dict]:
     """Every capsule of every `capsules.tsv` under a directory."""
-    capsules = []
+    capsules: list[dict] = []
     for table in sorted(records.rglob("capsules.tsv")):
         with table.open(newline="") as stream:
             capsules += csv.DictReader(stream, delimiter="\t")
@@ -194,7 +195,7 @@ def cell(x: int, baseline: int, value: str, anchor: str = "start", numeric: bool
     flags = (("num", numeric), ("list", listed), ("none", value in ("—", "0", "0.0%")))
     classes = " ".join(name for name, on in flags if on)
     attribute = f' class="{classes}"' if classes else ""
-    return f'<text x="{x}" y="{baseline}" text-anchor="{anchor}"{attribute}>{escape(value)}</text>'
+    return f'<text x="{x}" y="{baseline}" text-anchor="{anchor}"{attribute}>{xml.sax.saxutils.escape(value)}</text>'
 
 
 def status_bar(index: int, baseline: int, row: dict, /) -> list[str]:
