@@ -5,13 +5,14 @@ name: Watch jobs
 #   jobs.json   every run there has been, with when they were checked
 #   etags.json  the ETag of each repository's last listing, so that the next run reads only what changed
 # The jobs branch holds a single commit that every run replaces, so it keeps no history of its own.
-# The schedule runs it every hour. A run reads jobs for at most 20 minutes, newest first, and leaves the rest
-# for the next, so the first run of all, with every job to read, takes a few runs to finish.
+# The schedule runs it every 6 hours, between the runs of Collect records. A run reads jobs for at most 20 minutes,
+# newest first, and leaves the rest for the next, so the first run of all, with every job to read, takes a few runs
+# to finish.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "41 * * * *"
+    - cron: "7 3-23/6 * * *"
   push:
     branches: [main]
     paths: [code/jobs.py, .github/workflows/watch_jobs.yml]
