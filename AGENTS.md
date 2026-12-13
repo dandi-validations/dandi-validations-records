@@ -13,13 +13,13 @@ This repository is not a package.
 
 ## Versioning and changelog
 
-- Nothing here is released, so there is no version to bump and no `CHANGELOG.md`. The workflow runs whatever `main` holds on its next run. Describe a change in its PR.
+- Nothing here is released, so there is no version to bump and no `CHANGELOG.md`. The workflows run whatever `main` holds on their next run. Describe a change in its PR.
 
 ## Records
 
 - What the workflows write is described in several places, which must agree: the header comments of the workflows, `README.md`, the module docstrings in `code/`, the files in `docs/`, and the column descriptions that the scripts write beside each table. A change to what is written updates all of them in the same PR.
 - Change `COUNTED_BY` in `code/common_issues.py` whenever the rules that count issues change, so that every capsule is read again.
-- The scripts in `code/` use the standard library only, since the workflows run them with the Python it sets up and installs nothing for them. That Python is the version in `pyproject.toml` and `default_language_version` in `.pre-commit-config.yaml`, which change together.
+- The scripts in `code/` use the standard library only, since the workflows run them with the Python they set up and install nothing for them. That Python is the version in `pyproject.toml` and `default_language_version` in `.pre-commit-config.yaml`, which change together.
 
 ## Code style
 
