@@ -1,4 +1,14 @@
-# DANDI Validations (Records)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dandi-validations/dandi-validations/main/branding/dandi-validations-logo.svg" width="160" alt="DANDI Validations logo"/>
+</p>
+
+<h1 align="center">DANDI Validations (Records)</h1>
+
+<p align="center">
+  <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/collect_records.yml"><img alt="Collect records" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/collect_records.yml/badge.svg"></a>
+  <a href="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/daily_link_checker.yml"><img alt="Daily link checker" src="https://github.com/dandi-validations/dandi-validations-records/actions/workflows/daily_link_checker.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow.svg"></a>
+</p>
 
 The records of [DANDI Validations](https://github.com/dandi-validations/dandi-validations), a table of every validation capsule of every Dandiset repository of the [dandi-validations](https://github.com/dandi-validations) organization.
 
@@ -17,7 +27,7 @@ The records produced by each `dandi-validation` image are on the branch named ex
   [`docs/common_issues.md`](docs/common_issues.md) describes how issues are counted.
 - `common_issues.json` describes its columns.
 
-`main` holds only the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
+`main` holds the **Collect records** workflow, which updates the branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
 
 ## License
 
@@ -25,3 +35,4 @@ The files of `main` are offered under the MIT license, whose text with its copyr
 
 The repository follows the [REUSE specification](https://reuse.software/), so that the license of every file can be read by a program.
 [`REUSE.toml`](REUSE.toml) names the copyright holder and the license of each file, and [`LICENSES/`](LICENSES) holds the text of each license.
+Everything is this project's own and under MIT, except the [Code of Conduct](.github/CODE_OF_CONDUCT.md), which is the [Contributor Covenant](https://www.contributor-covenant.org/version/1/4/code-of-conduct/), version 1.4, under CC BY 4.0.
