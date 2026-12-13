@@ -33,11 +33,3 @@ The `jobs` branch holds [`jobs.json`](https://raw.githubusercontent.com/dandi-va
 
 `main` holds the **Collect records** workflow, which updates the records' branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, and [`code/summary.py`](code/summary.py), which draws the summary.
 It also holds the **Watch jobs** workflow, which updates the `jobs` branch every 5 minutes with [`code/jobs.py`](code/jobs.py).
-
-## License
-
-The files of `main` are offered under the MIT license, whose text with its copyright notice is in [`LICENSE`](LICENSE).
-
-The repository follows the [REUSE specification](https://reuse.software/), so that the license of every file can be read by a program.
-[`REUSE.toml`](REUSE.toml) names the copyright holder and the license of each file, and [`LICENSES/`](LICENSES) holds the text of each license.
-Everything is this project's own and under MIT, except the [Code of Conduct](.github/CODE_OF_CONDUCT.md), which is the [Contributor Covenant](https://www.contributor-covenant.org/version/1/4/code-of-conduct/), version 1.4, under CC BY 4.0.
