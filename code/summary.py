@@ -14,13 +14,15 @@ the `dandi-validation` image followed by the version of DANDI Validations, as th
 - `wall_clock_seconds`: the total run time of the capsules; `peak_rss_bytes`: the largest peak memory of one.
 - `first_capsule`, `last_capsule`: when the oldest and newest capsules were formed (UTC).
 
-Usage: `python3 code/summary.py --records <directory> --output <directory>`, which writes `summary.svg` and
-`summary.tsv`. The rows are ordered by their newest capsule, newest first.
+Usage: `python3 code/summary.py --records <directory> --output <directory>`, which writes `summary.svg`,
+`summary.tsv` and `summary.tsv.gz`, the same gzipped without a name or a time, which raw.githubusercontent.com serves
+as it is. The rows are ordered by their newest capsule, newest first.
 """
 
 import argparse
 import csv
 import datetime
+import gzip
 import pathlib
 import re
 import sys
@@ -361,7 +363,7 @@ def draw(*, rows: list[dict], now: datetime.datetime) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--records", type=pathlib.Path, required=True, help="Where `collect` wrote its tables.")
-    parser.add_argument("--output", type=pathlib.Path, required=True, help="Where to write the SVG and the TSV.")
+    parser.add_argument("--output", type=pathlib.Path, required=True, help="Where to write the SVG and the TSVs.")
     arguments = parser.parse_args()
 
     capsules = read_capsules(arguments.records)
@@ -373,6 +375,8 @@ def main() -> int:
     arguments.output.mkdir(parents=True, exist_ok=True)
     (arguments.output / "summary.svg").write_text(draw(rows=rows, now=now))
     write_tsv(rows=rows, path=arguments.output / "summary.tsv")
+    table = (arguments.output / "summary.tsv").read_bytes()
+    (arguments.output / "summary.tsv.gz").write_bytes(gzip.compress(table, compresslevel=9, mtime=0))
     print(f"Drew {len(rows)} capsule tags from {len(capsules)} capsules.", file=sys.stderr)
     return 0
 

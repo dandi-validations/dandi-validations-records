@@ -7,7 +7,7 @@ The rows are ordered by their newest capsule, newest first.
 ## Branches
 
 - `main` holds the script and the workflow that runs it after each collection.
-- `summary` holds `summary.svg`, which the README embeds, and `summary.tsv`.
+- `summary` holds `summary.svg`, which the README embeds, `summary.tsv`, and `summary.tsv.gz`, the same gzipped.
   Every run replaces it with a single commit, so it has no history of its own.
 
 ## Columns

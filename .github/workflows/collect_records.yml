@@ -4,15 +4,19 @@ name: Collect records
 # `dandi-validations collect --tags`, from https://github.com/dandi-validations/dandi-validations.
 # code/common_issues.py then counts the issues in the results of the successful capsules, reading only those of the
 # capsules that changed since the state it left on the tag's branch.
+# code/manifest.py then gzips the files the dashboard reads, and lists them with their SHA-256.
 # The records of each capsule image tag go to the branch named exactly by it:
 #   capsules.tsv          one row per Dandiset validated with that image
 #   capsules.json         the description of its columns
 #   capsule_issues.jsonl  the state: one line per successful capsule, with the issues in its results
 #   common_issues.tsv     one row per issue over those capsules, the most common first
 #   common_issues.json    the description of its columns
+#   *.gz                  a gzipped copy of capsules.tsv, capsule_issues.jsonl and common_issues.tsv each
+#   manifest.json         the SHA-256 and size of those three files and of their gzipped copies
 # Then code/summary.py summarizes them, one row per capsule tag, and the summary goes to the summary branch:
-#   summary.svg  the table the README embeds
-#   summary.tsv  the same numbers
+#   summary.svg     the table the README embeds
+#   summary.tsv     the same numbers
+#   summary.tsv.gz  the same, gzipped
 # The summary branch holds a single commit that every run replaces, so it keeps no history of its own.
 
 on:
@@ -79,13 +83,17 @@ jobs:
       - name: Count the issues
         run: python code/common_issues.py --records "$RUNNER_TEMP/records" --previous "$RUNNER_TEMP/branches"
 
+      - name: Gzip the records and list them in a manifest
+        run: python code/manifest.py --records "$RUNNER_TEMP/records"
+
       - name: Commit each capsule image tag's records to its branch
         run: |
           set -euo pipefail
           for records in "$RUNNER_TEMP"/records/*/; do
             image_tag="$(basename "$records")"
             branch="$RUNNER_TEMP/branches/$image_tag"
-            # Every table that collect and code/common_issues.py wrote for the image tag, with its sidecar and state.
+            # Every table that collect and code/common_issues.py wrote for the image tag, with its sidecar and state,
+            # and the gzipped copies and manifest that code/manifest.py wrote.
             cp "$records"/* "$branch/"
             git -C "$branch" add --all
             if git -C "$branch" diff --cached --quiet; then
@@ -105,7 +113,7 @@ jobs:
           set -euo pipefail
           branch="$RUNNER_TEMP/branches/summary"
           git worktree add --quiet --orphan -b summary "$branch"
-          cp "$RUNNER_TEMP/summary/summary.svg" "$RUNNER_TEMP/summary/summary.tsv" "$branch/"
-          git -C "$branch" add summary.svg summary.tsv
+          cp "$RUNNER_TEMP/summary/summary.svg" "$RUNNER_TEMP/summary/summary.tsv" "$RUNNER_TEMP/summary/summary.tsv.gz" "$branch/"
+          git -C "$branch" add summary.svg summary.tsv summary.tsv.gz
           git -C "$branch" commit --quiet -m "Draw the summary"
           git -C "$branch" push --quiet --force origin "HEAD:refs/heads/summary"
