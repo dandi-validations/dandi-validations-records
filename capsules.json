@@ -83,5 +83,15 @@
   },
   "files_with_issues": {
     "Description": "Files with at least one CRITICAL, ERROR or WARNING result."
+  },
+  "results_sha256": {
+    "Description": "SHA-256 of the results, `derivatives/validation.jsonl`."
+  },
+  "results_gzipped": {
+    "Description": "Whether the capsule also holds its results gzipped, as `derivatives/validation.jsonl.gz`.",
+    "Levels": {
+      "true": "The capsule holds `derivatives/validation.jsonl.gz`, which unpacks to `derivatives/validation.jsonl`.",
+      "false": "The capsule holds `derivatives/validation.jsonl` only, as capsules formed before version 0.14.0 do."
+    }
   }
 }
