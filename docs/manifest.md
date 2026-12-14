@@ -37,4 +37,4 @@ It lists each of the three files by name, under `files`:
 A reader that keeps what it downloaded reads the manifest first, then downloads only the files whose SHA-256 differs from the one it kept.
 The results of each capsule are not on these branches, so `capsules.tsv` gives theirs instead: `results_sha256` is the SHA-256 of a capsule's `derivatives/validation.jsonl`, and `results_gzipped` says whether the capsule also holds it gzipped, as `derivatives/validation.jsonl.gz`.
 Capsules formed by versions of DANDI Validations before 0.14.0 hold no gzipped copy.
-From version 0.17.0, a capsule whose results exceed GitHub's 100 MiB limit for a file holds them gzipped only, and `results_sha256` is then the SHA-256 of what the gzipped copy unpacks to.
+From version 0.17.0, a capsule whose results exceed GitHub's 100 MiB limit for a file holds them gzipped only, which `results_gzipped` gives as `only`, and `results_sha256` is then the SHA-256 of what the gzipped copy unpacks to.

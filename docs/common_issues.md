@@ -12,7 +12,7 @@ The **Collect records** workflow runs it after each collection, and commits what
   A dashboard can read either: the table for the most common issues, or the state for the issues of one Dandiset.
 
 A capsule's results are its `derivatives/validation.jsonl`, read from its branch of its Dandiset repository.
-They are read gzipped, from `derivatives/validation.jsonl.gz`, when `capsules.tsv` says the capsule holds that copy (`results_gzipped`).
+They are read gzipped, from `derivatives/validation.jsonl.gz`, when `capsules.tsv` says the capsule holds that copy (`results_gzipped` is `true` or `only`).
 A capsule whose results exceed GitHub's 100 MiB limit for a file holds them gzipped only.
 Each run reads only the results of capsules whose `created_at` differs from the state on the tag's branch, and keeps every other line as it was.
 A capsule whose results cannot be read is left out of the state, with a warning, until a run can read them.

@@ -100,8 +100,8 @@ def results_url(capsule: dict, /) -> str | None:
     if match is None:
         return None
     url = f"{RAW}/{ORGANIZATION}/{capsule['dandiset_id']}/{match['capsule_tag']}/derivatives/validation.jsonl"
-    # Results over GitHub's 100 MiB limit for a file are only there gzipped.
-    if capsule.get("results_gzipped") == "true":
+    # Results over GitHub's 100 MiB limit for a file are only there gzipped, which `results_gzipped` gives as `only`.
+    if capsule.get("results_gzipped") in ("true", "only"):
         url = f"{url}{GZIP_SUFFIX}"
     return url
 
