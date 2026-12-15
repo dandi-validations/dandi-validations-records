@@ -6,7 +6,9 @@ Standard library only, so the workflow runs it with the Python it already set up
 1. `capsule_issues.jsonl`, the state: one line per successful capsule, with the `created_at` of the run it was read
    from and the issues in that run's results. A capsule's results, its `derivatives/validation.jsonl`, are read from
    its branch of its Dandiset repository on GitHub only when the state from `--previous` has no line for it with the
-   same `created_at`, or one counted by other rules. Every other line is kept as it was.
+   same `created_at`, or one counted by other rules. Every other line is kept as it was. They are read gzipped, from
+   `derivatives/validation.jsonl.gz`, when `capsules.tsv` says the capsule holds that copy, which a capsule whose
+   results exceed GitHub's 100 MiB limit for a file holds alone.
 2. `common_issues.tsv`, with `common_issues.json` to describe its columns: one row per issue over every line of the
    state, the issues in the most Dandisets first.
 
@@ -31,6 +33,7 @@ import argparse
 import collections
 import concurrent.futures
 import csv
+import gzip
 import json
 import pathlib
 import re
@@ -42,6 +45,7 @@ import urllib.request
 ORGANIZATION = "dandi-validations"
 RAW = "https://raw.githubusercontent.com"
 STATE = "capsule_issues.jsonl"
+GZIP_SUFFIX = ".gz"
 #: Names the rules a line of the state was counted by. Change it when they change, and every capsule is read again.
 COUNTED_BY = "issues-1"
 #: The capsule tag at the end of a capsule's directory name, `pipeline-{pipeline}_tag-{capsule tag}`, which is also
@@ -91,11 +95,15 @@ def issue_name(issue_id: str, /) -> str:
 
 
 def results_url(capsule: dict, /) -> str | None:
-    """Where the results of a capsule are, on its branch of its Dandiset repository."""
+    """Where the results of a capsule are, on its branch of its Dandiset repository, gzipped when it holds them so."""
     match = CAPSULE_TAG.search(capsule.get("capsule", ""))
     if match is None:
         return None
-    return f"{RAW}/{ORGANIZATION}/{capsule['dandiset_id']}/{match['capsule_tag']}/derivatives/validation.jsonl"
+    url = f"{RAW}/{ORGANIZATION}/{capsule['dandiset_id']}/{match['capsule_tag']}/derivatives/validation.jsonl"
+    # Results over GitHub's 100 MiB limit for a file are only there gzipped, which `results_gzipped` gives as `only`.
+    if capsule.get("results_gzipped") in ("true", "only"):
+        url = f"{url}{GZIP_SUFFIX}"
+    return url
 
 
 def open_url(url: str, /):
@@ -122,7 +130,8 @@ def read_capsule(capsule: dict, /) -> dict | None:
     found: dict[tuple[str, str, str, str], dict] = {}
     try:
         with open_url(url) as response:
-            for line in response:
+            lines = gzip.GzipFile(fileobj=response) if url.endswith(GZIP_SUFFIX) else response
+            for line in lines:
                 if not line.strip():
                     continue
                 record = json.loads(line)
@@ -137,7 +146,14 @@ def read_capsule(capsule: dict, /) -> dict | None:
                 entry["ids"][issue_id] += 1
                 if record.get("path"):
                     entry["paths"].add(record["path"])
-    except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as error:
+    except (
+        urllib.error.URLError,
+        TimeoutError,
+        ConnectionError,
+        EOFError,
+        gzip.BadGzipFile,
+        json.JSONDecodeError,
+    ) as error:
         print(f"::warning::Could not read the results of {capsule['dandiset_id']} at {url}: {error}")
         return None
     issues = [
