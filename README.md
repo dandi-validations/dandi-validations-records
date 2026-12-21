@@ -35,4 +35,5 @@ The `jobs` branch holds [`jobs.json`](https://raw.githubusercontent.com/dandi-va
 [`docs/jobs.md`](docs/jobs.md) describes its fields.
 
 `main` holds the **Collect records** workflow, which updates the records' branches every 6 hours, or manually on demand, [`code/common_issues.py`](code/common_issues.py), which counts the issues, [`code/manifest.py`](code/manifest.py), which gzips the records and lists them in the manifest, and [`code/summary.py`](code/summary.py), which draws the summary.
+A repository or capsule that cannot be cloned or read is left out of the records, which are updated all the same, and the run then fails, naming each one.
 It also holds the **Watch jobs** workflow, which updates the `jobs` branch every 6 hours with [`code/jobs.py`](code/jobs.py).
