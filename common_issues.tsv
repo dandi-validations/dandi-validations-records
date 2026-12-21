@@ -1,0 +1,40 @@
+issue	severity	validator	standard	dandisets	share_of_dandisets	results	files	ids	example_id	example_dandisets
+NWBI.check_units_resolution_is_set	WARNING	nwbinspector	n/a	10	0.3333	461	461	1	NWBI.check_units_resolution_is_set	000637,000007,000231,000574,000301
+NWBI.check_electrodes_location_allen_ccf	WARNING	nwbinspector	n/a	6	0.2	2945	242	1	NWBI.check_electrodes_location_allen_ccf	000231,000399,000007,000056,000301
+NWBI.check_data_orientation	WARNING	nwbinspector	n/a	6	0.2	1772	497	1	NWBI.check_data_orientation	000168,001274,000238,000049,001337
+NWBI.check_ascending_spike_times	ERROR	nwbinspector	n/a	6	0.2	43	43	1	NWBI.check_ascending_spike_times	000252,000147,000301,000574,000231
+NWBI.check_subject_age	ERROR	nwbinspector	n/a	6	0.2	43	43	1	NWBI.check_subject_age	000245,000147,000028,000049,000140
+NWBI.check_intracellular_electrode_cell_id_exists	WARNING	nwbinspector	n/a	5	0.1667	465	440	1	NWBI.check_intracellular_electrode_cell_id_exists	000035,000168,001351,000245,000126
+NWBI.check_spatial_series_unit	WARNING	nwbinspector	n/a	4	0.1333	4046	293	1	NWBI.check_spatial_series_unit	000231,000301,000483,000707
+pynwb.VectorIndex/description: argument missing	ERROR	pynwb	NWB	3	0.1	331	111	6	pynwb.VectorIndex/description (general/intracellular_ephys/sweep_table/series_index): argument missing	001351,000007,000028
+NWBI.check_imaging_plane_location_allen_ccf	WARNING	nwbinspector	n/a	3	0.1	214	214	1	NWBI.check_imaging_plane_location_allen_ccf	000483,000049,001190
+NWBI.check_subject_species_form	ERROR	nwbinspector	n/a	3	0.1	181	181	1	NWBI.check_subject_species_form	000168,000147,000028
+NWBI.check_timestamps_match_first_dimension	ERROR	nwbinspector	n/a	2	0.0667	1370	193	1	NWBI.check_timestamps_match_first_dimension	000168,000049
+NWBI.check_time_series_data_is_not_empty	WARNING	nwbinspector	n/a	2	0.0667	752	60	1	NWBI.check_time_series_data_is_not_empty	001351,000126
+pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	2	0.0667	163	55	3	pynwb.VectorIndex (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000007,000028
+NWBI.check_image_series_external_file_valid	ERROR	nwbinspector	n/a	2	0.0667	123	123	1	NWBI.check_image_series_external_file_valid	000231,001190
+NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	ERROR	nwbinspector	n/a	2	0.0667	55	55	1	NWBI.During evaluation of 'check_units_table_duration' - <class 'TypeError'>: Indexing arrays must have integer dtypes	000007,000028
+pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	2	0.0667	55	55	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000007,000028
+NWBI.check_large_dataset_compression	WARNING	nwbinspector	n/a	2	0.0667	9	9	1	NWBI.check_large_dataset_compression	001190,000028
+NWBI.check_subject_sex	ERROR	nwbinspector	n/a	2	0.0667	4	4	1	NWBI.check_subject_sex	000028,000126
+NWBI.check_subject_species_exists	ERROR	nwbinspector	n/a	2	0.0667	3	3	1	NWBI.check_subject_species_exists	000028,000126
+NWBI.check_roi_response_series_dims	ERROR	nwbinspector	n/a	1	0.0333	1344	167	1	NWBI.check_roi_response_series_dims	000168
+NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	1	0.0333	426	115	1	NWBI.check_time_intervals_stop_after_start	000231
+DANDI.NON_DANDI_FILENAME	ERROR	dandi	DANDI-LAYOUT	1	0.0333	170	170	1	DANDI.NON_DANDI_FILENAME	000168
+DANDI.NON_DANDI_FOLDERNAME	ERROR	dandi	DANDI-LAYOUT	1	0.0333	170	170	1	DANDI.NON_DANDI_FOLDERNAME	000168
+NWBI.check_sweeptable_deprecated	WARNING	nwbinspector	n/a	1	0.0333	170	170	1	NWBI.check_sweeptable_deprecated	000168
+pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0333	168	56	3	pynwb.VectorIndex (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	001351
+NWBI.check_missing_unit	WARNING	nwbinspector	n/a	1	0.0333	78	78	1	NWBI.check_missing_unit	000049
+NWBI.check_units_table_has_spikes	ERROR	nwbinspector	n/a	1	0.0333	78	78	1	NWBI.check_units_table_has_spikes	000049
+pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0333	56	56	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	001351
+pynwb.TimeIntervals/tags_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0333	56	56	1	pynwb.TimeIntervals/tags_index (intervals/epochs/tags_index): incorrect type - expected 'uint8', got 'int32'	001351
+pynwb.TimeIntervals/timeseries_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0333	56	56	1	pynwb.TimeIntervals/timeseries_index (intervals/epochs/timeseries_index): incorrect type - expected 'uint8', got 'int32'	001351
+NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	WARNING	nwbinspector	n/a	1	0.0333	54	54	1	NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	000007
+pynwb.Units/electrodes_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	1	0.0333	54	54	1	pynwb.Units/electrodes_index (units/electrodes_index): incorrect type - expected 'uint8', got 'int64'	000007
+pynwb.Units/obs_intervals_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	1	0.0333	54	54	1	pynwb.Units/obs_intervals_index (units/obs_intervals_index): incorrect type - expected 'uint8', got 'int64'	000007
+NWBI.check_negative_spike_times	WARNING	nwbinspector	n/a	1	0.0333	22	22	1	NWBI.check_negative_spike_times	000231
+NWBI.check_excitation_lambda_in_nm	WARNING	nwbinspector	n/a	1	0.0333	9	9	1	NWBI.check_excitation_lambda_in_nm	000714
+NWBI.check_image_series_data_size	WARNING	nwbinspector	n/a	1	0.0333	8	8	1	NWBI.check_image_series_data_size	001190
+NWBI.check_plane_segmentation_image_mask_shape_against_ref_images	WARNING	nwbinspector	n/a	1	0.0333	8	8	1	NWBI.check_plane_segmentation_image_mask_shape_against_ref_images	001190
+DANDI_VALIDATIONS.FILE_SHA256_MISSING	ERROR	dandi	n/a	1	0.0333	3	3	1	DANDI_VALIDATIONS.FILE_SHA256_MISSING	000238
+NWBI.check_regular_timestamps	WARNING	nwbinspector	n/a	1	0.0333	1	1	1	NWBI.check_regular_timestamps	000126
