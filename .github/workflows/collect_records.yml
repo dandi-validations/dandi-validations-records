@@ -2,6 +2,8 @@ name: Collect records
 
 # Collects every capsule of every Dandiset repository of the organization with
 # `dandi-validations collect --tags`, from https://github.com/dandi-validations/dandi-validations.
+# A repository or capsule that collect cannot clone or read is left out of the records. Collect names each one once it
+# has written the records of the others, which are committed all the same, and the run then fails at its end.
 # code/common_issues.py then counts the issues in the results of the successful capsules, reading only those of the
 # capsules that changed since the state it left on the tag's branch.
 # code/manifest.py then gzips the files the dashboard reads, and lists them with their SHA-256.
@@ -49,10 +51,21 @@ jobs:
       - name: Install DANDI Validations
         run: python -m pip install "dandi-validations @ git+https://github.com/dandi-validations/dandi-validations@main"
 
+      # collect lists what it wrote on stdout. It fails without listing anything when it could write nothing, which stops
+      # the run here, and after listing what it wrote when it could not read some repositories or capsules, which the
+      # last step fails the run for.
       - name: Collect the records
+        id: collect
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: dandi-validations collect --output "$RUNNER_TEMP/records" --tags
+        run: |
+          set -uo pipefail
+          status=0
+          dandi-validations collect --output "$RUNNER_TEMP/records" --tags | tee "$RUNNER_TEMP/written.txt" || status=$?
+          if (( status != 0 )) && [[ ! -s "$RUNNER_TEMP/written.txt" ]]; then
+            exit "$status"
+          fi
+          echo "incomplete=$(( status != 0 ))" >> "$GITHUB_OUTPUT"
 
       - name: Configure git
         run: |
@@ -117,3 +130,9 @@ jobs:
           git -C "$branch" add summary.svg summary.tsv summary.tsv.gz
           git -C "$branch" commit --quiet -m "Draw the summary"
           git -C "$branch" push --quiet --force origin "HEAD:refs/heads/summary"
+
+      - name: Fail for what collect could not read
+        if: steps.collect.outputs.incomplete == '1'
+        run: |
+          echo "::error::dandi-validations collect could not read some repositories or capsules, whose records were left out. The Collect the records step names each one."
+          exit 1
