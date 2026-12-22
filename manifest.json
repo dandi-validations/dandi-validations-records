@@ -1,0 +1,22 @@
+{
+  "files": {
+    "capsules.tsv": {
+      "sha256": "b60e4b3168d96f335d9189c537cf25ca01de5d6e20b38fcc09a48b2e285777aa",
+      "bytes": 43664,
+      "gzip": "capsules.tsv.gz",
+      "gzip_bytes": 9608
+    },
+    "common_issues.tsv": {
+      "sha256": "c9d3e0a1e08b52c9da16abc4681d3e411680854fa4f79cbc65fdcb8760431bd3",
+      "bytes": 10672,
+      "gzip": "common_issues.tsv.gz",
+      "gzip_bytes": 2371
+    },
+    "capsule_issues.jsonl": {
+      "sha256": "f715291eb3f93d89b5e6f7a0324f11d640351584fbe4b7f66d092984853f3008",
+      "bytes": 57953,
+      "gzip": "capsule_issues.jsonl.gz",
+      "gzip_bytes": 4563
+    }
+  }
+}
