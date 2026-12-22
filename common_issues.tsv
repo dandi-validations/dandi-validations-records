@@ -1,1 +1,103 @@
 issue	severity	validator	standard	dandisets	share_of_dandisets	results	files	ids	example_id	example_dandisets
+NWBI.check_units_resolution_is_set	WARNING	nwbinspector	n/a	16	0.2424	1302	1302	1	NWBI.check_units_resolution_is_set	001610,001701,001848,001358,001708
+NWBI.check_data_orientation	WARNING	nwbinspector	n/a	15	0.2273	970	661	1	NWBI.check_data_orientation	002058,001526,001029,001085,002009
+NWBI.check_electrodes_location_allen_ccf	WARNING	nwbinspector	n/a	12	0.1818	886	729	1	NWBI.check_electrodes_location_allen_ccf	001701,001848,001610,001470,001827
+NWBI.check_ascending_spike_times	ERROR	nwbinspector	n/a	10	0.1515	348	348	1	NWBI.check_ascending_spike_times	001610,001421,001260,001603,001470
+BIDS.JSON_INVALID	ERROR	bids-validator-deno	BIDS	7	0.1061	4429	4422	1	BIDS.JSON_INVALID	002037,001449,001834,001344,001442
+BIDS.NOT_INCLUDED	ERROR	bids-validator-deno	BIDS	7	0.1061	961	961	1	BIDS.NOT_INCLUDED	001449,001785,001834,001344,001372
+BIDS.JSON_KEY_RECOMMENDED	HINT	bids-validator-deno	BIDS	7	0.1061	35	7	1	BIDS.JSON_KEY_RECOMMENDED	001344,001372,001442,001449,001785
+BIDS.JSON_KEY_REQUIRED	ERROR	bids-validator-deno	BIDS	7	0.1061	14	7	1	BIDS.JSON_KEY_REQUIRED	001344,001372,001442,001449,001785
+BIDS.NO_AUTHORS	HINT	bids-validator-deno	BIDS	7	0.1061	7	7	1	BIDS.NO_AUTHORS	001344,001372,001442,001449,001785
+BIDS.TOO_FEW_AUTHORS	HINT	bids-validator-deno	BIDS	7	0.1061	7	7	1	BIDS.TOO_FEW_AUTHORS	001344,001372,001442,001449,001785
+BIDS.UNKNOWN_BIDS_VERSION	HINT	bids-validator-deno	BIDS	7	0.1061	7	7	1	BIDS.UNKNOWN_BIDS_VERSION	001344,001372,001442,001449,001785
+DANDI.BIDSIGNORE_DANDISET_YAML	HINT	dandi	DANDI-LAYOUT	7	0.1061	7	7	1	DANDI.BIDSIGNORE_DANDISET_YAML	001344,001372,001442,001449,001785
+NWBI.check_imaging_plane_location_allen_ccf	WARNING	nwbinspector	n/a	6	0.0909	1819	1576	1	NWBI.check_imaging_plane_location_allen_ccf	000336,001414,002058,001211,001176
+NWBI.check_regular_timestamps	WARNING	nwbinspector	n/a	6	0.0909	309	66	1	NWBI.check_regular_timestamps	001085,000630,001029,001568,002100
+NWBI.check_spatial_series_unit	WARNING	nwbinspector	n/a	6	0.0909	246	203	1	NWBI.check_spatial_series_unit	001176,001435,000987,000700,001043
+BIDS.SIDECAR_KEY_RECOMMENDED	HINT	bids-validator-deno	BIDS	5	0.0758	69698	4105	1	BIDS.SIDECAR_KEY_RECOMMENDED	002037,001834,001449,001344,001442
+BIDS.SIDECAR_KEY_REQUIRED	ERROR	bids-validator-deno	BIDS	5	0.0758	8210	4105	1	BIDS.SIDECAR_KEY_REQUIRED	002037,001834,001449,001344,001442
+NWBI.check_intracellular_electrode_cell_id_exists	WARNING	nwbinspector	n/a	5	0.0758	2249	1402	1	NWBI.check_intracellular_electrode_cell_id_exists	001841,001281,000630,001855,001183
+DANDI_VALIDATIONS.FILE_SHA256_MISSING	ERROR	dandi	n/a	5	0.0758	40	40	1	DANDI_VALIDATIONS.FILE_SHA256_MISSING	001211,001260,000546,001470,002100
+BIDS.PARTICIPANT_ID_MISMATCH	ERROR	bids-validator-deno	BIDS	5	0.0758	5	5	1	BIDS.PARTICIPANT_ID_MISMATCH	001344,001442,001449,001834,002037
+NWBI.check_subject_weight	ERROR	nwbinspector	n/a	3	0.0455	24	24	1	NWBI.check_subject_weight	000987,002023,001043
+NWBI.check_time_series_data_is_not_empty	WARNING	nwbinspector	n/a	2	0.0303	3560	257	1	NWBI.check_time_series_data_is_not_empty	000630,001855
+NWBI.check_large_dataset_compression	WARNING	nwbinspector	n/a	2	0.0303	585	515	1	NWBI.check_large_dataset_compression	000336,001869
+NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	WARNING	nwbinspector	n/a	2	0.0303	460	460	1	NWBI.check_optogenetic_stimulus_site_has_optogenetic_series	001610,001848
+pynwb.VectorIndex/description: argument missing	ERROR	pynwb	NWB	2	0.0303	360	260	3	pynwb.VectorIndex/description (general/intracellular_ephys/sweep_table/series_index): argument missing	000630,001855
+pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	2	0.0303	360	260	3	pynwb.VectorIndex (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000630,001855
+NWBI.check_timestamps_without_nans	WARNING	nwbinspector	n/a	2	0.0303	274	177	1	NWBI.check_timestamps_without_nans	001260,001176
+NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	2	0.0303	262	262	1	NWBI.check_time_intervals_stop_after_start	001610,000350
+pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	2	0.0303	260	260	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000630,001855
+NWBI.check_time_interval_time_columns	WARNING	nwbinspector	n/a	2	0.0303	142	142	1	NWBI.check_time_interval_time_columns	001358,000987
+NWBI.check_image_series_external_file_valid	ERROR	nwbinspector	n/a	2	0.0303	93	63	1	NWBI.check_image_series_external_file_valid	001687,001771
+pynwb.GENERIC	ERROR	pynwb	n/a	2	0.0303	54	54	1	pynwb.GENERIC	000889,000294
+NWBI.check_image_series_data_size	WARNING	nwbinspector	n/a	2	0.0303	11	11	1	NWBI.check_image_series_data_size	002100,001960
+BIDS.SUBJECT_FOLDERS	HINT	bids-validator-deno	BIDS	2	0.0303	2	2	1	BIDS.SUBJECT_FOLDERS	001372,001785
+pynwb.EllipseEyeTracking: missing data type SpatialSeries	ERROR	pynwb	NWB	1	0.0152	2322	2322	1	pynwb.EllipseEyeTracking (acquisition/EyeTracking): missing data type SpatialSeries	000336
+NWBI.check_emission_lambda_in_nm	WARNING	nwbinspector	n/a	1	0.0152	801	801	1	NWBI.check_emission_lambda_in_nm	000336
+NWBI.check_sweeptable_deprecated	WARNING	nwbinspector	n/a	1	0.0152	457	457	1	NWBI.check_sweeptable_deprecated	001281
+BIDS.SIDECAR_WITHOUT_DATAFILE	ERROR	bids-validator-deno	BIDS	1	0.0152	306	306	1	BIDS.SIDECAR_WITHOUT_DATAFILE	001449
+BIDS.FILENAME_MISMATCH	ERROR	bids-validator-deno	BIDS	1	0.0152	286	286	1	BIDS.FILENAME_MISMATCH	001449
+NWBI.check_negative_spike_times	WARNING	nwbinspector	n/a	1	0.0152	261	261	1	NWBI.check_negative_spike_times	001610
+NWBI.check_time_intervals_start_time_not_constant	ERROR	nwbinspector	n/a	1	0.0152	261	261	1	NWBI.check_time_intervals_start_time_not_constant	001610
+NWBI.check_subject_species_form	ERROR	nwbinspector	n/a	1	0.0152	192	192	1	NWBI.check_subject_species_form	000630
+DANDI.NON_DANDI_FOLDERNAME	ERROR	dandi	DANDI-LAYOUT	1	0.0152	88	88	1	DANDI.NON_DANDI_FOLDERNAME	001470
+NWBI.check_subject_age	ERROR	nwbinspector	n/a	1	0.0152	88	88	1	NWBI.check_subject_age	001470
+NWBI.check_electrical_series_unscaled_data	WARNING	nwbinspector	n/a	1	0.0152	67	67	1	NWBI.check_electrical_series_unscaled_data	001260
+NWBI.During io.read(), an error occurred: builtins.OSError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	1	0.0152	52	52	1	NWBI.During io.read(), an error occurred: builtins.OSError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000889
+pynwb.TimeIntervals/tags_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0152	50	50	1	pynwb.TimeIntervals/tags_index (intervals/epochs/tags_index): incorrect type - expected 'uint8', got 'int32'	001855
+pynwb.TimeIntervals/timeseries_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	1	0.0152	50	50	1	pynwb.TimeIntervals/timeseries_index (intervals/epochs/timeseries_index): incorrect type - expected 'uint8', got 'int32'	001855
+NWBI.check_compass_direction_unit	WARNING	nwbinspector	n/a	1	0.0152	42	14	1	NWBI.check_compass_direction_unit	000987
+NWBI.check_missing_unit	WARNING	nwbinspector	n/a	1	0.0152	42	14	1	NWBI.check_missing_unit	000987
+NWBI.check_spike_times_not_in_samples	ERROR	nwbinspector	n/a	1	0.0152	26	26	1	NWBI.check_spike_times_not_in_samples	001421
+BIDS.SCANS_FILENAME_NOT_MATCH_DATASET	ERROR	bids-validator-deno	BIDS	1	0.0152	24	24	1	BIDS.SCANS_FILENAME_NOT_MATCH_DATASET	002037
+NWBI.check_time_series_duration	WARNING	nwbinspector	n/a	1	0.0152	6	1	1	NWBI.check_time_series_duration	001869
+pynwb.PlaneSegmentation/reference_images: argument missing	ERROR	pynwb	NWB	1	0.0152	4	4	1	pynwb.PlaneSegmentation/reference_images (processing/ophys/VolumeSegmentation/NeuronVolumeSegmentation): argument missing	000350
+NWBI.During io.read(), an error occurred: builtins.ValueError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	1	0.0152	2	2	1	NWBI.During io.read(), an error occurred: builtins.ValueError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000294
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(414180,)'	ERROR	pynwb	NWB	1	0.0152	2	2	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(414180,)'	001470
+BIDS.MISSING_REQUIRED_ENTITY	ERROR	bids-validator-deno	BIDS	1	0.0152	1	1	1	BIDS.MISSING_REQUIRED_ENTITY	001442
+BIDS.README_FILE_SMALL	HINT	bids-validator-deno	BIDS	1	0.0152	1	1	1	BIDS.README_FILE_SMALL	001449
+NWBI.check_subject_sex	ERROR	nwbinspector	n/a	1	0.0152	1	1	1	NWBI.check_subject_sex	000630
+NWBI.check_units_table_has_spikes	ERROR	nwbinspector	n/a	1	0.0152	1	1	1	NWBI.check_units_table_has_spikes	001085
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(121680,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(121680,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(131040,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(131040,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(142740,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(142740,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(145080,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(145080,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(147420,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(147420,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(152100,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(152100,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(194220,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(194220,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(198900,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(198900,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(201240,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(201240,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(208260,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(208260,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(217620,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(217620,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(219960,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(219960,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(222300,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(222300,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(231660,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(231660,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(236340,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(236340,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(245700,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(245700,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(266760,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(266760,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(271440,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(271440,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(280800,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(280800,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(285480,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(285480,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(294840,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(294840,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(322920,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(322920,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(348660,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(348660,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(369720,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(369720,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(383760,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(383760,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(404820,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(404820,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(407160,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(407160,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(409500,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(409500,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(432900,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(432900,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(493740,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(493740,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(496080,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(496080,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(505440,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(505440,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(507780,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(507780,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(519480,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(519480,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(528840,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(528840,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(538200,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(538200,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(563940,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(563940,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(610740,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(610740,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(622440,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(622440,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(662220,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(662220,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(720720,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(720720,)'	001470
+pynwb.Units/waveform_mean: incorrect shape - expected '[*, *] or [*, *, *]', got '(748800,)'	ERROR	pynwb	NWB	1	0.0152	1	1	1	pynwb.Units/waveform_mean (units/waveform_mean): incorrect shape - expected '[*, *] or [*, *, *]', got '(748800,)'	001470
