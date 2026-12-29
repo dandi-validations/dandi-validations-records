@@ -60,7 +60,7 @@ pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int64'	ER
 NWBI.check_missing_unit	WARNING	nwbinspector	n/a	5	0.0075	656	286	1	NWBI.check_missing_unit	000776,000039,000049,000050,000987
 NWBI.check_units_table_has_spikes	ERROR	nwbinspector	n/a	5	0.0075	605	605	1	NWBI.check_units_table_has_spikes	000946,000039,000049,000050,001085
 NWBI.During io.read(), an error occurred: builtins.OSError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	5	0.0075	599	599	1	NWBI.During io.read(), an error occurred: builtins.OSError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000948,000894,000889,000486,000720
-NWBI.check_intracellular_electrode_location_allen_ccf	WARNING	nwbinspector	n/a	5	0.0075	451	438	1	NWBI.check_intracellular_electrode_location_allen_ccf	002181,000005,002179,000009,001829
+NWBI.check_intracellular_electrode_location_allen_ccf	WARNING	nwbinspector	n/a	5	0.0075	474	461	1	NWBI.check_intracellular_electrode_location_allen_ccf	002181,000005,002179,000009,001829
 NWBI.check_spike_times_not_in_samples	ERROR	nwbinspector	n/a	5	0.0075	150	150	1	NWBI.check_spike_times_not_in_samples	001419,001421,000732,001420,001336
 NWBI.check_index_series_points_to_image	WARNING	nwbinspector	n/a	4	0.006	9743	7690	1	NWBI.check_index_series_points_to_image	000711,000728,000036,000037
 NWBI.check_image_series_external_file_relative	WARNING	nwbinspector	n/a	4	0.006	4353	141	1	NWBI.check_image_series_external_file_relative	002039,000219,001845,000065
