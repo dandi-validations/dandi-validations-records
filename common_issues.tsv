@@ -11,8 +11,8 @@ pynwb.VectorIndex/description: argument missing	ERROR	pynwb	NWB	51	0.0766	25498	
 NWBI.check_spatial_series_unit	WARNING	nwbinspector	n/a	48	0.0721	14477	4651	1	NWBI.check_spatial_series_unit	001533,000231,000212,000579,000251
 NWBI.check_image_series_external_file_valid	ERROR	nwbinspector	n/a	46	0.0691	21348	10796	1	NWBI.check_image_series_external_file_valid	002039,002047,000559,001845,001425
 pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	44	0.0661	24689	14158	12	pynwb.VectorIndex (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000020,001938,001348,001455,001359
-DANDI_VALIDATIONS.FILE_SHA256_MISSING	ERROR	dandi	n/a	44	0.0661	113	113	1	DANDI_VALIDATIONS.FILE_SHA256_MISSING	001211,001462,001537,000244,001045
 NWBI.check_time_series_data_is_not_empty	WARNING	nwbinspector	n/a	43	0.0646	160263	15111	1	NWBI.check_time_series_data_is_not_empty	000020,001938,001455,000636,000142
+DANDI_VALIDATIONS.FILE_SHA256_MISSING	ERROR	dandi	n/a	43	0.0646	112	112	1	DANDI_VALIDATIONS.FILE_SHA256_MISSING	001211,001462,001537,000244,001045
 NWBI.check_subject_weight	ERROR	nwbinspector	n/a	42	0.0631	7764	7764	1	NWBI.check_subject_weight	000045,002039,001262,000943,000540
 NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	40	0.0601	2181	1811	1	NWBI.check_time_intervals_stop_after_start	000231,001619,000221,001610,001700
 pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	37	0.0556	13523	13523	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000020,001455,001938,000142,000636
@@ -59,8 +59,8 @@ pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int32'	ER
 pynwb.Units/spike_times_index: incorrect type - expected 'uint8', got 'int64'	ERROR	pynwb	NWB	6	0.009	153	153	1	pynwb.Units/spike_times_index (units/spike_times_index): incorrect type - expected 'uint8', got 'int64'	000007,000017,000021,000022,000028
 NWBI.check_missing_unit	WARNING	nwbinspector	n/a	5	0.0075	656	286	1	NWBI.check_missing_unit	000776,000039,000049,000050,000987
 NWBI.check_units_table_has_spikes	ERROR	nwbinspector	n/a	5	0.0075	605	605	1	NWBI.check_units_table_has_spikes	000946,000039,000049,000050,001085
+NWBI.check_intracellular_electrode_location_allen_ccf	WARNING	nwbinspector	n/a	5	0.0075	601	550	1	NWBI.check_intracellular_electrode_location_allen_ccf	002181,000005,002179,000009,001829
 NWBI.During io.read(), an error occurred: builtins.OSError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	ERROR	nwbinspector	n/a	5	0.0075	599	599	1	NWBI.During io.read(), an error occurred: builtins.OSError. This indicates that PyNWB was unable to read the file. See the traceback message for more details.	000948,000894,000889,000486,000720
-NWBI.check_intracellular_electrode_location_allen_ccf	WARNING	nwbinspector	n/a	5	0.0075	474	461	1	NWBI.check_intracellular_electrode_location_allen_ccf	002181,000005,002179,000009,001829
 NWBI.check_spike_times_not_in_samples	ERROR	nwbinspector	n/a	5	0.0075	150	150	1	NWBI.check_spike_times_not_in_samples	001419,001421,000732,001420,001336
 NWBI.check_index_series_points_to_image	WARNING	nwbinspector	n/a	4	0.006	9743	7690	1	NWBI.check_index_series_points_to_image	000711,000728,000036,000037
 NWBI.check_image_series_external_file_relative	WARNING	nwbinspector	n/a	4	0.006	4353	141	1	NWBI.check_image_series_external_file_relative	002039,000219,001845,000065
