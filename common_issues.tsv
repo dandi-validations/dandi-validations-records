@@ -12,9 +12,9 @@ NWBI.check_spatial_series_unit	WARNING	nwbinspector	n/a	48	0.0721	14477	4651	1	N
 NWBI.check_image_series_external_file_valid	ERROR	nwbinspector	n/a	46	0.0691	21348	10796	1	NWBI.check_image_series_external_file_valid	002039,002047,000559,001845,001425
 pynwb.VectorIndex: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	44	0.0661	24689	14158	12	pynwb.VectorIndex (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000020,001938,001348,001455,001359
 NWBI.check_time_series_data_is_not_empty	WARNING	nwbinspector	n/a	43	0.0646	160263	15111	1	NWBI.check_time_series_data_is_not_empty	000020,001938,001455,000636,000142
-DANDI_VALIDATIONS.FILE_SHA256_MISSING	ERROR	dandi	n/a	43	0.0646	112	112	1	DANDI_VALIDATIONS.FILE_SHA256_MISSING	001211,001462,001537,000244,001045
 NWBI.check_subject_weight	ERROR	nwbinspector	n/a	42	0.0631	7764	7764	1	NWBI.check_subject_weight	000045,002039,001262,000943,000540
 NWBI.check_time_intervals_stop_after_start	WARNING	nwbinspector	n/a	40	0.0601	2181	1811	1	NWBI.check_time_intervals_stop_after_start	000231,001619,000221,001610,001700
+DANDI_VALIDATIONS.FILE_SHA256_MISSING	ERROR	dandi	n/a	39	0.0586	107	107	1	DANDI_VALIDATIONS.FILE_SHA256_MISSING	001211,001462,001537,000244,001045
 pynwb.SweepTable/series_index: incorrect type - expected 'uint8', got 'int32'	ERROR	pynwb	NWB	37	0.0556	13523	13523	1	pynwb.SweepTable/series_index (general/intracellular_ephys/sweep_table/series_index): incorrect type - expected 'uint8', got 'int32'	000020,001455,001938,000142,000636
 BIDS.JSON_INVALID	ERROR	bids-validator-deno	BIDS	33	0.0495	19981	19940	1	BIDS.JSON_INVALID	002035,002037,000571,001449,001834
 BIDS.JSON_KEY_RECOMMENDED	HINT	bids-validator-deno	BIDS	33	0.0495	331	83	1	BIDS.JSON_KEY_RECOMMENDED	000571,001452,000052,000058,001289
